@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gardenology | Checkout</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #fdfaf5;
+            color: #333;
+            padding-top: 80px;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, h5, h6, .navbar-brand {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+        }
+
+        .navbar {
+            background: rgba(253, 250, 245, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #e0dcd5;
+        }
+
+        .nav-link {
+            color: #1b3022 !important;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .main-item {
+            position: relative;
+        }
+
+        .main-item::after {
+            content: '';
+            width: 0;
+            height: 2px;
+            background: #198754;
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            transition: 0.3s ease;
+        }
+
+        .main-item:hover::after,
+        .main-item.active::after {
+            width: 100%;
+        }
+
+        .checkout-hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+                url('https://wallpapers.com/images/hd/gardening-pictures-7e2xy430egklauoi.jpg') center/cover no-repeat;
+            min-height: 50vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+
+        .mega-title {
+            font-size: 4rem;
+            font-weight: 600;
+        }
+
+        .checkout-card, .summary-card {
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .checkout-card {
+            padding: 30px;
+        }
+
+        .summary-card {
+            background: #f8f5f0;
+            padding: 25px;
+            height: fit-content;
+        }
+
+        .summary-card h5 {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            color: #1b3022;
+        }
+
+        .cart-item-checkout {
+            display: flex;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item-checkout:last-child {
+            border-bottom: none;
+        }
+
+        .cart-item-checkout img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .cart-item-checkout .details {
+            flex: 1;
+            font-size: 0.95rem;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 1rem;
+        }
+
+        .total-row {
+            font-size: 1.3rem;
+            font-weight: 600;
+            border-top: 2px solid #198754;
+            padding-top: 15px;
+            margin-top: 15px;
+        }
+
+        .btn-place-order {
+            background: linear-gradient(135deg, #198754, #157347);
+            color: white;
+            padding: 18px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            border: none;
+            width: 100%;
+            margin-top: 20px;
+            transition: 0.4s;
+        }
+
+        .btn-place-order:hover {
+            background: linear-gradient(135deg, #157347, #064729);
+            transform: translateY(-3px);
+        }
+
+        .form-control, .form-select {
+            border-radius: 12px;
+            padding: 14px 18px;
+            border: 1px solid #ddd;
+            font-size: 1rem;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #1b3022;
+            margin-bottom: 8px;
+        }
+
+        footer {
+            background: #ffffff;
+            border-top: 1px solid #e0dcd5;
+            padding: 60px 0 40px;
+            text-align: center;
+            margin-top: 100px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg fixed-top py-3">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-2 text-success" href="index.html">GARDENOLOGY</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link main-item" href="index.html">HOME</a></li>
+                    <li class="nav-item"><a class="nav-link main-item" href="shop.html">SHOP</a></li>
+                    <li class="nav-item"><a class="nav-link main-item" href="inspo.html">INSPO</a></li>
+                    <li class="nav-item"><a class="nav-link main-item" href="books.html">BOOKS</a></li>
+                    <li class="nav-item ms-3 position-relative">
+                        <a class="nav-link" href="shop.html">
+                            <i class="fa-solid fa-cart-shopping fs-4 text-success"></i>
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-success" id="cartCount">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="checkout-hero">
+        <div class="container">
+            <h1 class="mega-title">Checkout</h1>
+            <p class="lead fs-3">Complete your order</p>
+        </div>
+    </section>
+
+    <div class="container my-5">
+        <div class="row g-4 g-lg-5">
+            <!-- Checkout Form -->
+            <div class="col-lg-8 order-lg-1 order-2">
+                <div class="checkout-card">
+                    <h3 class="mb-4">Shipping & Payment Details</h3>
+                    <form id="checkoutForm" novalidate>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">First Name</label>
+                                <input type="text" id="firstName" class="form-control" required
+                                       oninvalid="this.setCustomValidity('Please enter your first name')"
+                                       oninput="this.setCustomValidity('')">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Last Name</label>
+                                <input type="text" id="lastName" class="form-control" required
+                                       oninvalid="this.setCustomValidity('Please enter your last name')"
+                                       oninput="this.setCustomValidity('')">
+                            </div>
+                        </div>
+
+                        <div class="mt-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" id="email" class="form-control" required
+                                   pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.com$"
+                                   oninvalid="this.setCustomValidity('Please enter a valid email ending in .com')"
+                                   oninput="this.setCustomValidity('')">
+                        </div>
+
+                        <div class="mt-3">
+                            <label class="form-label">Phone</label>
+                            <input 
+                                type="tel"
+                                id="phone"
+                                class="form-control"
+                                required
+                                pattern="[0-9]{11}"
+                                maxlength="11"
+                                inputmode="numeric"
+                                placeholder="03XXXXXXXXX"
+                                oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                                oninvalid="this.setCustomValidity('Please enter a valid 11-digit phone number')"
+                                oninput="this.setCustomValidity('')"
+                            >
+                        </div>
+
+                        <div class="mt-3">
+                            <label class="form-label">Address</label>
+                            <input type="text" id="address" class="form-control" placeholder="Street address" required>
+                        </div>
+
+                        <div class="row g-3 mt-3">
+                            <div class="col-md-6">
+                                <label class="form-label">City</label>
+                                <input type="text" id="city" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Province</label>
+                                <select id="province" class="form-select" required>
+                                    <option value="">Select Province</option>
+                                    <option>Sindh</option>
+                                    <option>Punjab</option>
+                                    <option>Khyber Pakhtunkhwa</option>
+                                    <option>Balochistan</option>
+                                    <option>Gilgit-Baltistan</option>
+                                    <option>Azad Kashmir</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mt-4">
+                            <label class="form-label">Payment Method</label><br>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="payment" id="cod" value="cod" checked>
+                                <label class="form-check-label" for="cod">Cash on Delivery</label>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-place-order mt-4">Place Order</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="col-lg-4 order-lg-2 order-1">
+                <div class="summary-card">
+                    <h5>Order Summary (<span id="itemCount">0</span> items)</h5>
+                    <div id="checkoutItemsList">
+                        <p class="text-muted text-center my-5">Loading your cart...</p>
+                    </div>
+                    <div class="summary-row"><span>Subtotal</span><span id="subtotal">PKR 0</span></div>
+                    <div class="summary-row"><span>Shipping</span><span>PKR 300</span></div>
+                    <div class="summary-row total-row"><span>Total</span><span id="total">PKR 300</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <h3>GARDENOLOGY</h3>
+            <p>Est. 2025 | Premium Urban Growing</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        const products = [
+            {id: 1, name: "Hand Trowel", price: 1499, category: "tools", img: "https://cdn.mos.cms.futurecdn.net/v2/t:0,l:209,cw:836,ch:836,q:80,w:836/AEvCX9Tcyd4P7ShMHEHpYC.jpg", short_desc: "Perfect for digging and planting."},
+            {id: 2, name: "Garden Fork", price: 2299, category: "tools", img: "https://i.redd.it/rrkahq925roa1.jpg", short_desc: "Ideal for loosening soil."},
+            {id: 3, name: "Pruning Shears", price: 1999, category: "tools", img: "https://agropower.pk/cdn/shop/files/wooden-hedge-shears-kent-and-stowe-70100595.webp?v=1704112923&width=600", short_desc: "Sharp blades for clean cuts."},
+            { id: 51, name: "Cute Ceramic Succulent Garden Pots, Planter", price: 3600, category: "pots", img: "https://m.media-amazon.com/images/I/81Y49HmhxZL._AC_SX679_.jpg", short_desc: "Perfect for succulents." }
+        ];
+
+        $(document).ready(function () {
+            let cart = JSON.parse(localStorage.getItem('gardenology_cart')) || [];
+
+            $("#cartCount").text(cart.length);
+            $("#itemCount").text(cart.length);
+
+            if (cart.length === 0) {
+                $("#checkoutItemsList").html('<p class="text-muted text-center my-5">Your cart is empty.<br><a href="shop.html" class="btn btn-success mt-3">Continue Shopping</a></p>');
+                $("#subtotal").text("PKR 0");
+                $("#total").text("PKR 0");
+                return;
+            }
+
+            const counts = cart.reduce((acc, id) => {
+                acc[id] = (acc[id] || 0) + 1;
+                return acc;
+            }, {});
+
+            let subtotal = 0;
+            let itemsHtml = '';
+
+            Object.keys(counts).forEach(id => {
+                const p = products.find(prod => prod.id == id);
+                if (p) {
+                    const qty = counts[id];
+                    const itemTotal = p.price * qty;
+                    subtotal += itemTotal;
+
+                    itemsHtml += `
+                        <div class="cart-item-checkout">
+                            <img src="${p.img}" alt="${p.name}">
+                            <div class="details">
+                                <div class="fw-bold">${p.name}</div>
+                                <div class="text-muted small">PKR ${p.price} × ${qty}</div>
+                            </div>
+                            <div class="fw-bold text-success">PKR ${itemTotal}</div>
+                        </div>`;
+                }
+            });
+
+            const shipping = 300;
+            const total = subtotal + shipping;
+
+            $("#checkoutItemsList").html(itemsHtml);
+            $("#subtotal").text(`PKR ${subtotal}`);
+            $("#total").text(`PKR ${total}`);
+
+            $("#checkoutForm").on("submit", function (e) {
+                if (!this.checkValidity()) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    this.reportValidity();
+                    return;
+                }
+
+                e.preventDefault();
+
+                const order = {
+                    customer: {
+                        firstName: $("#firstName").val(),
+                        lastName: $("#lastName").val(),
+                        email: $("#email").val(),
+                        phone: $("#phone").val(),
+                        address: $("#address").val(),
+                        city: $("#city").val(),
+                        province: $("#province").val(),
+                        paymentMethod: $("input[name='payment']:checked").val()
+                    },
+                    items: counts,
+                    subtotal: subtotal,
+                    shipping: shipping,
+                    total: total,
+                    date: new Date().toISOString()
+                };
+
+                let orders = JSON.parse(localStorage.getItem("gardenology_orders")) || [];
+                orders.push(order);
+                localStorage.setItem("gardenology_orders", JSON.stringify(orders));
+
+                if (confirm("Thank you for your order!")) {
+                    localStorage.removeItem('gardenology_cart');
+                    window.location.href = "shop.html";
+                }
+            });
+        });
+    </script>
+</body>
+</html>

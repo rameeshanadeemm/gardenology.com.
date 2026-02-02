@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gardenology | The Art of Urban Growing</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link rel="stylesheet" href="style.css">
+</head>
+<style>
+    /* General Styling */
+.newsletter-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+}
+
+.newsletter-text {
+  font-size: 1.1rem;
+}
+
+#newsletterForm input[type="email"] {
+  width: 100%;
+  max-width: 400px;
+  border-radius: 50px;
+  border: 1px solid #198754;
+  padding: 12px 20px;
+  box-sizing: border-box;
+}
+
+#newsletterForm button {
+  border-radius: 50px;
+  padding: 12px 30px;
+  min-width: 150px;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .newsletter-title {
+    font-size: 1.8rem;
+  }
+
+  .newsletter-text {
+    font-size: 1rem;
+    padding: 0 10px;
+  }
+}
+
+@media (max-width: 576px) {
+  #newsletterForm {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  #newsletterForm button {
+    width: 100%;
+    max-width: 400px;
+  }
+
+  .newsletter-title {
+    font-size: 1.5rem;
+  }
+
+  .newsletter-text {
+    font-size: 0.95rem;
+  }
+}
+
+</style>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg fixed-top py-3">
+    <div class="container">
+        <a class="navbar-brand fw-bold fs-2 text-success" href="index.html">GARDENOLOGY</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link main-item active" href="#">HOME</a>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                        GARDENOLOGY 101
+                    </a>
+                    <ul class="dropdown-menu shadow-lg border-0">
+                        <li><a class="dropdown-item" href="tips.html">Gardening Tips</a></li>
+                        <li class="dropdown-submenu">
+                            <a class="dropdown-item dropdown-toggle" href="#">Tools</a>
+                            <ul class="dropdown-menu shadow-lg border-0">
+                                <li><a class="dropdown-item" href="tools.html">Tools Usage</a></li>
+                                <li><a class="dropdown-item" href="soils.html">Soils & Fertilizers</a></li>
+                                <li><a class="dropdown-item" href="seeds.html">Seeds</a></li>
+                                <li><a class="dropdown-item" href="pots.html">Pots Selection</a></li>
+                                <li><a class="dropdown-item" href="wall-gardening.html">Wall Gardening</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown-submenu">
+                            <a class="dropdown-item dropdown-toggle" href="#">Accessories</a>
+                            <ul class="dropdown-menu shadow-lg border-0">
+                                <li><a class="dropdown-item" href="miniature.html">Miniature Garden Toys</a></li>
+                                <li><a class="dropdown-item" href="accessories.html">Gardening Accessories</a></li>
+                                <li><a class="dropdown-item" href="decorative.html">Decorative Pebbles</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link main-item" href="shop.html">SHOP</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link main-item" href="inspo.html">INSPO</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link main-item" href="books.html">BOOKS</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO CAROUSEL -->
+<div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+    <!-- Indicators -->
+    <div class="carousel-indicators">
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="3"></button>
+    </div>
+
+    <!-- Slides -->
+    <div class="carousel-inner">
+        <div class="carousel-item active" style="background-image: url('https://www.louthselfstorage.co.uk/wp-content/uploads/2023/07/Blog-Pic-01-scaled.jpg');">
+            <div class="hero-overlay">
+                <div class="container px-5 text-white">
+                    <h1 class="mega-title animate__animated animate__fadeInLeft">
+                        Your Balcony,<br><span class="text-sage">Reimagined.</span>
+                    </h1>
+                    <p class="lead mb-4 fs-4 w-50 animate__animated animate__fadeInLeft animate__delay-1s">
+                        3 hours of moderate gardening is equivalent to 1 hour in the gym.
+                    </p>
+                    <a href="tips.html" class="btn-luxury animate__animated animate__fadeInLeft animate__delay-1s">Read More</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="carousel-item" style="background-image: url('https://grangettos.com/cdn/shop/articles/shutterstock_603854654_2000x.jpg?v=1617923298');">
+            <div class="hero-overlay">
+                <div class="container px-5 text-center text-white">
+                    <h1 class="mega-title animate__animated animate__fadeInUp">Modern Toolkits</h1>
+                    <p class="lead mb-4 fs-4 animate__animated animate__fadeInUp">Precision equipment for the urban environment.</p>
+                    <a href="shop.html" class="btn-luxury animate__animated animate__fadeInUp">Shop Tools</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="carousel-item" style="background-image: url('https://images.unsplash.com/photo-1616046229478-9901c5536a45?w=1600');">
+            <div class="hero-overlay">
+                <div class="container px-5 text-center text-white">
+                    <h1 class="mega-title animate__animated animate__fadeInUp">Garden Accents</h1>
+                    <p class="lead mb-4 fs-4 animate__animated animate__fadeInUp">Miniature toys and pebbles for your soul.</p>
+                    <a href="miniature.html" class="btn-luxury animate__animated animate__fadeInUp">View Collection</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="carousel-item" style="background-image: url('https://static0.backyardbossimages.com/wordpress/wp-content/uploads/2024/02/beautiful-garden.jpg?q=50&fit=crop&w=1600&h=900&dpr=1.5'); background-position: center top;">
+            <div class="hero-overlay">
+                <div class="container px-5 text-center text-white">
+                    <h1 class="mega-title animate__animated animate__fadeInUp">Design Inspo</h1>
+                    <p class="lead mb-4 fs-4 animate__animated animate__fadeInUp">Concrete to jungle transformation.</p>
+                    <a href="inspo.html" class="btn-luxury animate__animated animate__fadeInUp">Visit Gallery</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Arrows -->
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+    </button>
+</div> <br><br><br>
+
+<!-- CATEGORIES WITH IMAGES -->
+<section class="container py-5 my-5">
+    <h2 class="text-center display-2 mb-5 fw-light">Select Your Category</h2>
+    <div class="row g-4 g-md-5 justify-content-center text-center">
+        
+        <div class="col-6 col-md-4 col-lg-3">
+            <a href="tips.html" class="text-decoration-none text-dark">
+                <div class="category-card shadow-sm rounded-4 overflow-hidden bg-white h-100 d-flex flex-column">
+                    <img src="https://media.istockphoto.com/id/170039809/photo/flowers-in-the-garden.jpg?s=612x612&w=0&k=20&c=YF-tUGrc4Pw7QLDlucTHY81gc5NltU5nRzvSFFdHeWs=" alt="Gardening Tips" class="img-fluid category-img">
+                    <div class="p-4 flex-grow-1 d-flex align-items-center justify-content-center">
+                        <h5 class="mb-0 fw-semibold">Gardening Tips</h5>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-3">
+            <a href="tools.html" class="text-decoration-none text-dark">
+                <div class="category-card shadow-sm rounded-4 overflow-hidden bg-white h-100 d-flex flex-column">
+                    <img src="https://grangettos.com/cdn/shop/articles/shutterstock_603854654_2000x.jpg?v=1617923298" alt="Tools Usage" class="img-fluid category-img">
+                    <div class="p-4 flex-grow-1 d-flex align-items-center justify-content-center">
+                        <h5 class="mb-0 fw-semibold">Tools Usage</h5>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-3">
+            <a href="miniature.html" class="text-decoration-none text-dark">
+                <div class="category-card shadow-sm rounded-4 overflow-hidden bg-white h-100 d-flex flex-column">
+                    <img src="https://media.istockphoto.com/id/499466199/photo/garden-design.jpg?s=612x612&w=0&k=20&c=IJQ-tZuRIFJ1ESnOfH8sSO6Hpk7Q94P8XXrcS9qhOU8=" alt="Miniature Garden Toys & Accessories" class="img-fluid category-img">
+                    <div class="p-4 flex-grow-1 d-flex align-items-center justify-content-center">
+                        <h5 class="mb-0 fw-semibold">Accessories</h5>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-3">
+            <a href="shop.html" class="text-decoration-none text-dark">
+                <div class="category-card shadow-sm rounded-4 overflow-hidden bg-white h-100 d-flex flex-column">
+                    <img src="https://hips.hearstapps.com/hmg-prod/images/best-gardening-tools-amazon-1520283471.jpg?crop=0.668xw:1.00xh;0.139xw,0&resize=1200:*" alt="Shop All Products" class="img-fluid category-img">
+                    <div class="p-4 flex-grow-1 d-flex align-items-center justify-content-center">
+                        <h5 class="mb-0 fw-semibold">Store</h5>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+    </div>
+</section> <br>
+
+<!-- ABOUT -->
+<section class="container-fluid py-5 bg-white shadow-sm">
+    <div class="container py-5">
+        <div class="row align-items-center">
+            <div class="col-md-6 mb-4">
+                <img src="https://static0.backyardbossimages.com/wordpress/wp-content/uploads/2024/02/person-working-on-a-container-garden-on-a-sunny-day.jpg" class="img-fluid rounded-5 shadow-lg">
+            </div>
+            <div class="col-md-6 ps-lg-5">
+                <h2 class="display-3 mb-4">About Gardenology</h2>
+                <p class="text-muted lead">We bridge the gap between nature and city life. Every urban dweller deserves a sanctuary.</p> <br><br>
+                <a href="story.html" class="btn-luxury">Read Our Story</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+<!-- STATS -->
+<section class="stats-section">
+  <div class="stats-container">
+    <div class="stat-box">
+      <div class="stat-number" data-target="1224">0</div>
+      <div class="stat-label">Happy Clients</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-number" data-target="356">0</div>
+      <div class="stat-label">Gardens Completed</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-number" data-target="48">0</div>
+      <div class="stat-label">Dedicated Staff</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-number" data-target="27">0</div>
+      <div class="stat-label">Awards Achieved</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS GRID (NEW - NO CAROUSEL, NO SPACING!) -->
+<section class="container py-5 bg-light">
+    <h2 class="text-center display-4 mb-5">What Our Plant Parents Say</h2>
+    
+    <div class="row g-4 g-md-5">
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 shadow-sm border-0 text-center p-4">
+                <img src="https://www.nicepng.com/png/full/73-730285_it-benefits-per-users-icon-user-png-green.png" 
+                     alt="Ayesha from Lahore" class="rounded-circle mx-auto mb-4" style="width: 120px; height: 120px; object-fit: cover;">
+                <p class="lead fst-italic">"Gardenology turned my dull balcony into a lush green oasis! The tools and tips are perfect for city life. Highly recommend!"</p>
+                <div class="mb-3">
+                    <i class="fas fa-star text-warning"></i>
+                    <i class="fas fa-star text-warning"></i>
+                    <i class="fas fa-star text-warning"></i>
+                    <i class="fas fa-star text-warning"></i>
+                    <i class="fas fa-star text-warning"></i>
+                </div>
+                <h5 class="fw-bold">Ayesha K.</h5>
+                <p class="text-muted small">Lahore</p>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 shadow-sm border-0 text-center p-4">
+                <img src="https://www.nicepng.com/png/full/73-730285_it-benefits-per-users-icon-user-png-green.png"
+                     alt="Fatima from Karachi" class="rounded-circle mx-auto mb-4" style="width: 120px; height: 120px; object-fit: cover;">
+                <p class="lead fst-italic">"The miniature accessories are so cute! My wall garden looks like a fairy tale now. Best purchase for urban gardening."</p>
+                <div class="mb-3">
+                    <i class="fas fa-star text-warning"></i>
+                    <i class="fas fa-star text-warning"></i>
+                    <i class="fas fa-star text-warning"></i>
+                    <i class="fas fa-star text-warning"></i>
+                    <i class="fas fa-star text-warning"></i>
+                </div>
+                <h5 class="fw-bold">Fatima R.</h5>
+                <p class="text-muted small">Karachi</p>
+            </div>
+        </div>
+
+       
+        <div class="col-md-6 col-lg-4 d-none d-lg-block">
+            <div class="card h-100 shadow-sm border-0 text-center p-4">
+                <img src="https://www.nicepng.com/png/full/73-730285_it-benefits-per-users-icon-user-png-green.png" 
+                     alt="Zain from Karachi" class="rounded-circle mx-auto mb-4" style="width: 120px; height: 120px; object-fit: cover;">
+                <p class="lead fst-italic">"Excellent quality tools and fast delivery. My concrete jungle is now a real garden – all thanks to Gardenology!"</p>
+                <div class="mb-3">
+                    <i class="fas fa-star text-warning"></i>
+                    <i class="fas fa-star text-warning"></i>
+                    <i class="fas fa-star text-warning"></i>
+                    <i class="fas fa-star text-warning"></i>
+                    <i class="fas fa-star text-warning"></i>
+                </div>
+                <h5 class="fw-bold">Zain A.</h5>
+                <p class="text-muted small">Karachi</p>
+            </div>
+        </div>
+    </div>
+</section> <br>
+
+<!-- VIDEOS -->
+<section class="container py-5">
+    <h2 class="text-center display-4 mb-5">Balcony Makeovers</h2>
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="ratio ratio-16x9 rounded-4 overflow-hidden shadow">
+                <iframe src="https://www.youtube.com/embed/JPR5YT1FXL0?si=6_kwNDhhHM3ELyLi" title="YouTube video player" frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="ratio ratio-16x9 rounded-4 overflow-hidden shadow">
+                <iframe src="https://www.youtube.com/embed/R919zcfleR0?si=-ImTZ1Ssydkx_t4d" title="YouTube video player" frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+</section> <br>
+
+<!-- NEWSLETTER SIGNUP SECTION -->
+<section class="newsletter-section text-center py-5" style="background:#f8f8f8;">
+  <div class="container">
+    <h2 class="mb-3" style="font-family: 'Cormorant Garamond', serif;">Stay Updated</h2>
+    <p class="mb-4">Subscribe to our newsletter for gardening tips, product updates, and special offers!</p>
+    <form id="newsletterForm" class="d-flex justify-content-center flex-wrap gap-2">
+      <input type="email" class="form-control form-control-lg" id="newsletterEmail" placeholder="Enter your email" required style="max-width:400px; border-radius:50px; border:1px solid #198754; padding:12px 20px;">
+      <button type="submit" class="btn btn-success btn-lg" style="border-radius:50px; padding:12px 30px;">Subscribe</button>
+    </form>
+    <div id="newsletterMessage" class="mt-3" style="font-weight:500; color:#198754;"></div>
+  </div>
+</section> <br>
+
+<!-- FOOTER  -->
+<footer class="py-5 border-top bg-white text-center">
+    <h3>GARDENOLOGY</h3>
+    <p class="text-muted small">Est. 2025 | Premium Urban Growing</p>
+    
+    <p class="mt-4">
+        <a href="https://wa.me/923001234567" target="_blank" rel="noopener noreferrer" class="text-success mx-3" aria-label="Contact us on WhatsApp">
+            <i class="fab fa-whatsapp fa-2x"></i>
+        </a>
+        
+    </p>
+    
+    <p class="text-muted small mt-3">Contact us for inquiries.</p>
+</footer>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+<script>
+  const form = document.getElementById("newsletterForm");
+  const emailInput = document.getElementById("newsletterEmail");
+  const messageDiv = document.getElementById("newsletterMessage");
+
+  // Gmail-only regex
+  const gmailRegex = /^[a-zA-Z0-9._%+-]+@gmail\.com$/;
+
+  // Already subscribed check (unchanged)
+  const storedEmail = localStorage.getItem("subscribedEmail");
+  if (storedEmail) {
+    messageDiv.textContent = `You already subscribed with: ${storedEmail}`;
+    messageDiv.style.color = "#198754";
+  }
+
+  // REAL-TIME validation (no new messages)
+  emailInput.addEventListener("input", () => {
+    const email = emailInput.value.trim();
+
+    if (email === "") {
+      messageDiv.textContent = "";
+      return;
+    }
+
+    if (!gmailRegex.test(email)) {
+      messageDiv.textContent = "Please enter a valid email!";
+      messageDiv.style.color = "red";
+    } else {
+      messageDiv.textContent = "";
+    }
+  });
+
+  // Submit validation
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const email = emailInput.value.trim();
+
+    if (!gmailRegex.test(email)) {
+      messageDiv.textContent = "Please enter a valid email!";
+      messageDiv.style.color = "red";
+      return;
+    }
+
+    localStorage.setItem("subscribedEmail", email);
+
+    messageDiv.textContent = "Thank you for subscribing!";
+    messageDiv.style.color = "#198754";
+
+    emailInput.value = "";
+  });
+</script>
+
+
+</body>
+</html>

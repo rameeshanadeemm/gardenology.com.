@@ -1,0 +1,278 @@
+/* VARIABLE */
+:root {
+    --dark: #1b3022;
+    --green: #4f772d;
+    --tan: #fdfaf5;
+    --sage: #a3b18a;
+}
+
+/* GLOBAL STYLES */
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--tan);
+    background-image: radial-gradient(rgba(0,0,0,0.02) 1px, transparent 0);
+    background-size: 40px 40px;
+    color: var(--dark);
+}
+
+h1, h2, h3, .navbar-brand {
+    font-family: 'Cormorant Garamond', serif;
+}
+
+/* NAVBAR */
+.navbar {
+    background: rgba(253, 250, 245, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #e0dcd5;
+}
+
+.nav-link {
+    color: var(--dark) !important;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    margin: 0 10px;
+    padding-bottom: 5px;
+    position: relative;
+    }
+
+/* underline animation for main items */
+.main-item::after {
+    content: '';
+    width: 0;
+    height: 2px;
+    background: var(--green);
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    transition: 0.3s ease;
+}
+
+.main-item.active::after,
+.main-item:hover::after {
+    width: 100%;
+}
+
+/* Dropdown fixes */
+.dropdown-menu {
+    border-radius: 0;
+    border: 1px solid #eee;
+    margin-top: 0;
+}
+
+.dropdown-submenu {
+    position: relative;
+}
+
+.dropdown-submenu > .dropdown-menu {
+    top: 0;
+    left: 100%;
+    margin-top: -1px;
+    display: none;
+}
+
+.dropdown-submenu:hover > .dropdown-menu {
+    display: block;
+}
+
+/* CAROUSEL HERO  */
+.carousel-item {
+    height: 90vh;
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-overlay {
+    background: rgba(0,0,0,0.3);
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.mega-title {
+    font-size: 6rem;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    color: white;
+}
+
+.text-sage {
+    color: var(--sage);
+}
+
+/* BUTTONS  */
+.btn-luxury {
+    background: var(--dark);
+    color: white;
+    padding: 15px 45px;
+    border-radius: 50px;
+    border: none;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    transition: 0.4s;
+    text-decoration: none;
+}
+
+.btn-luxury:hover {
+    background: var(--green);
+    transform: scale(1.05);
+}
+
+/* CATEGORY PILL  */
+.cat-pill {
+    padding: 20px;
+    background: white;
+    border-radius: 50px;
+    border: 1px solid #eee;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.cat-pill:hover {
+    background: var(--green);
+    color: white;
+}
+
+/* PAGE SECTIONS  */
+.page-section {
+    display: none;
+    padding-top: 100px;
+    min-height: 100vh;
+}
+
+.page-active {
+    display: block;
+    animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* STATS */
+.stats-section {
+  padding: 80px 0;
+  background: #fdfaf5;
+  border-top: 1px solid #e0dcd5;
+  border-bottom: 1px solid #e0dcd5;
+}
+
+.stats-container {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 30px;
+  text-align: center;
+}
+
+.stat-box {
+  padding: 30px 20px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+  transition: transform 0.3s ease;
+}
+
+.stat-box:hover {
+  transform: translateY(-6px);
+}
+
+.stat-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3rem;
+  font-weight: 600;
+  color: #198754; /* OG success green */
+}
+
+.stat-label {
+  margin-top: 10px;
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #555;
+}
+
+/* FEATURED PRODUCTS  */
+.featured-products .product-card {
+    min-height: 320px; /* ensure same height */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.featured-products .carousel-inner {
+    padding: 0 10px;
+}
+.featured-products img {
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* NEWSLETTER  */
+newsletter-section input.form-control:focus {
+    box-shadow: none;
+    outline: none;
+}
+.newsletter-section button.btn:hover {
+    background-color: #157347;
+    border-color: #157347;
+}
+
+
+/* FOR INDEX CATEGORYY  */
+
+.category-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.category-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important;
+}
+.category-img {
+    height: 220px;
+    object-fit: cover;
+}
+
+
+/* REVIEWS */
+#testimonialsCarousel .carousel-item {
+    transition: transform 0.8s ease;
+}
+.bg-light {
+    background-color: #f8f9fa !important;
+}
+
+/* TESTIMONIALS ANIMATIONS  */
+
+/* Initial state - cards start slightly faded and lifted down */
+.testimonial-card {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+/* When in viewport - fade in and slide up */
+.testimonial-card.animate-in {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Hover effect - gentle lift and deeper shadow */
+.testimonial-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+    transition: all 0.4s ease;
+}
+

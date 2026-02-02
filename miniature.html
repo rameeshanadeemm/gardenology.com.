@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gardening Tips | Gardenology</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css"> </head>
+<title>Gardenology | Selecting Proper Pots</title>
+
+<!-- Bootstrap & Fonts -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    font-family: 'Montserrat', Arial, sans-serif;
+    background:#f5f7f6;
+}
+.navbar .dropdown-submenu .dropdown-menu{
+    left: 100%;
+    top: 0;
+    margin-left: 0.1rem;
+    margin-right: 0.1rem;
+}
+
+body {
+    margin: 0;
+    font-family: 'Montserrat', Arial, sans-serif;
+    background: #f5f7f6;
+}
+
+/* Space below fixed navbar */
+.container-content {
+    max-width: 1100px;
+    margin: 120px auto 40px;
+    padding: 20px;
+}
+
+.page-title {
+    text-align: center;
+    color: #2e7d32;
+    margin-bottom: 40px;
+    font-family: 'Cormorant Garamond', serif;
+        margin-bottom:5px;   
+}
+.nav-link {
+color: #2e7d32;
+font-weight: 600;
+font-size: 0.9rem;
+letter-spacing: 1px;
+margin: 0 10px;
+}
+
+
+
+
+
+
+/* CARD */
+.toy-card {
+    background: #fff;
+    margin-bottom: 30px;
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    overflow: hidden;
+}
+
+/* FLEX */
+.toy-row {
+    display: flex;
+    gap: 25px;
+    padding: 20px;
+    align-items: center;
+}
+
+/* IMAGE — FULL VISIBLE */
+.toy-row img {
+    width: 60%;
+    max-height: 400px;
+    object-fit: contain;
+    background: #f0f0f0;
+    border-radius: 10px;
+}
+
+/* TEXT */
+.toy-content {
+    width: 60%;
+}
+
+.toy-content h3 {
+    color: #2e7d32;
+    margin-bottom: 10px;
+}
+
+.toy-content p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #444;
+}
+
+/* MOBILE */
+@media(max-width:768px) {
+    .toy-row {
+        flex-direction: column;
+        text-align: center;
+    }
+    .toy-row img {
+        width: 100%;
+        max-height: 220px;
+    }
+    .toy-content {
+        width: 100%;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg fixed-top py-3 bg-white shadow-sm">
+    <div class="container">
+        <a class="navbar-brand fw-bold fs-2 text-success" href="index.html">GARDENOLOGY</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link main-item" href="index.html">HOME</a>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                        GARDENOLOGY 101
+                    </a>
+                    <ul class="dropdown-menu shadow border-0">
+                        <li><a class="dropdown-item" href="tips.html">Gardening Tips</a></li>
+
+                        <li class="dropdown-submenu">
+                            <a class="dropdown-item dropdown-toggle" href="#">Tools</a>
+                            <ul class="dropdown-menu shadow border-0">
+                                <li><a class="dropdown-item" href="tools.html">Tools Usage</a></li>
+                                <li><a class="dropdown-item" href="soil.html">Soil & Fertilizers</a></li>
+                                <li><a class="dropdown-item" href="seeds.html">Seeds</a></li>
+                                <li><a class="dropdown-item" href="pots.html">Pot Selection</a></li>
+                                <li><a class="dropdown-item" href="wall-gardening.html">Wall Gardening</a></li>
+                            </ul>
+                        </li>
+
+                        <li class="dropdown-submenu">
+                            <a class="dropdown-item dropdown-toggle" href="#">Accessories</a>
+                            <ul class="dropdown-menu shadow border-0">
+                                <li><a class="dropdown-item" href="miniature.html">Miniature Garden Toys</a></li>
+                                <li><a class="dropdown-item" href="decorative.html">Decorative Pebbles</a></li>
+                                <li><a class="dropdown-item" href="accessories.html">Gardening Accessories</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="nav-item"><a class="nav-link main-item" href="shop.html">SHOP</a></li>
+                <li class="nav-item"><a class="nav-link main-item" href="inspo.html">INSPO</a></li>
+                <li class="nav-item"><a class="nav-link main-item" href="books.html">BOOKS</a></li>
+
+            </ul>
+        </div>
+    </div>
+</nav>
+<div class="container-content">
+    <h1 class="page-title">Miniature Garden Toys</h1>
+    
+
+
+
+
+
+    <!-- Fairy Figurine -->
+    <div class="toy-card">
+        <div class="toy-row">
+            <img src=" https://m.media-amazon.com/images/I/713D7HGQMjL.jpg" alt="Fairy Figurine">
+            <div class="toy-content">
+                <h3>Fairy Figurines</h3>
+                <p>
+                    Fairy figurines are tiny, magical characters that bring charm and whimsy to any miniature garden. They are perfect for creating enchanted corners in your indoor terrariums, balcony planters, or small outdoor setups. Placing fairy figurines among plants, stones, or miniature pathways can instantly transform your garden into a storytelling scene, sparking imagination and delight for both kids and adults. They come in various poses, colors, and designs, allowing you to personalize your garden’s magical vibe.
+                </p><br><br>
+                <h4>WHAT ARE FAIRY FIGURINES FOR?</h4>
+                <UL>
+                    <li>People place them in pots, terrariums, balconies, shelves, or indoor plants to make the space look cute and lively.</li>
+                    <li>They let you design your own small fantasy world and show imagination</li>
+                    <li>Used in themed gardens (fairy, fantasy, woodland) or kids’ rooms for a whimsical feel. </li>
+                </UL>
+            </div>
+        </div>
+    </div>
+
+    <!-- Miniature Animals -->
+    <div class="toy-card">
+        <div class="toy-row">
+            <img src="https://m.media-amazon.com/images/I/91akD-5PxQL._AC_UF350,350_QL80_.jpg " alt="Miniature Animals">
+            <div class="toy-content">
+                <h3>Miniature Animals</h3>
+                <p>
+                    Miniature animals are tiny replicas of creatures like rabbits, hedgehogs, birds, and deer that add life and character to your miniature garden. They create a playful and realistic atmosphere, making your garden feel lively and inviting. Perfect for placing along pathways, near plants, or inside terrariums, these little animals help tell a story in your garden setup. Available in various sizes and designs, they allow you to craft a whimsical, interactive scene that captures attention and sparks imagination.
+                </p><br><br>
+                <h4>WHAT ARE MINIATURE ANIMALS FOR?</h4>
+                <Ul>
+                    <li>They help create realistic or playful garden scenes with tiny animals, making the setup feel alive.</li>
+                    <li>Used to design themed scenes like farms, forests, zoos, or nature-inspired displays. </li>
+                    <li>Popular as cute collectibles or thoughtful gifts for décor lovers </li>
+                </Ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tiny Furniture -->
+    <div class="toy-card">
+        <div class="toy-row">
+            <img src=" https://static0.backyardbossimages.com/wordpress/wp-content/uploads/2024/01/small-seating-area-with-vertical-garden.jpg" alt="Tiny Garden Furniture">
+            <div class="toy-content">
+                <h3>Tiny Garden Furniture</h3>
+                <p>
+                    Tiny garden furniture includes miniature benches, chairs, tables, and swings that bring a realistic and charming touch to miniature gardens. These pieces are perfect for creating tiny seating areas, picnic spots, or fairy tea parties within your garden setup. They help structure the garden scene and make it interactive, giving your miniature garden a cozy and inviting feel. Available in various styles and materials, tiny furniture allows you to design a whimsical space where every small detail tells a story.
+                </p><br><br>
+                <h4>WHAT ARE TINY GARDEN FURNITURE FOR?</h4>
+                <Ul>
+                    <li>Placed in large pots, planters, or terrariums to enhance visual appearance.</li>
+                    <li>Makes a charming gift for garden lovers and miniature collectors. </li>
+                    <li>Encourages creative play and scene-building, especially for kids (decorative use). </li>
+                </Ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Miniature Houses -->
+    <div class="toy-card">
+        <div class="toy-row">
+            <img src=" https://thumbs.dreamstime.com/b/tiny-adorable-fairy-house-under-tree-garden-greeting-cards-birthday-love-romantic-concept-vintage-summer-background-151980641.jpg" alt="Miniature Garden Houses">
+            <div class="toy-content">
+                <h3>Miniature Houses</h3>
+                <p>
+                    Miniature garden houses are tiny, decorative structures that add a magical and storybook charm to your miniature garden. They can resemble cottages, fairy homes, or tiny cabins, and help create an enchanting focal point within your garden setup. Placing them among plants, pathways, or fairy figurines brings a sense of scale and realism, making your garden feel like a miniature world full of imagination. These houses come in various designs, colors, and materials, allowing you to customize your garden’s whimsical theme.
+                </p><br><br>
+                <h4>WHAT ARE MINIATURE GARDEN HOUSES FOR?</h4>
+                <Ul>
+                    <li>Miniature houses act like a center point, helping everything else (plants, animals, furniture) look organized around them. </li>
+                    <li>A tiny home makes the garden feel cozy, welcoming, and story-like. </li>
+                    <li>Even a plain planter looks special when a miniature house is added </li>
+                </Ul>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- FOOTER  -->
+<footer class="py-5 border-top bg-white text-center">
+    <h3>GARDENOLOGY</h3>
+    <p class="text-muted small">Est. 2025 | Premium Urban Growing</p>
+    
+    <p class="mt-4">
+        <a href="https://wa.me/923001234567" target="_blank" rel="noopener noreferrer" class="text-success mx-3" aria-label="Contact us on WhatsApp">
+            <i class="fab fa-whatsapp fa-2x"></i>
+        </a>
+       
+    </p>
+    
+    <p class="text-muted small mt-3">Contact us for inquiries.</p>
+</footer>
+
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Custom JS , nested dropdowns -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    var dropdownSubmenus = document.querySelectorAll('.dropdown-submenu .dropdown-toggle');
+
+    dropdownSubmenus.forEach(function (submenu) {
+        submenu.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+
+            var parentMenu = this.closest('.dropdown-menu');
+            parentMenu.querySelectorAll('.dropdown-menu.show').forEach(function (openSubmenu) {
+                if(openSubmenu !== submenu.nextElementSibling){
+                    openSubmenu.classList.remove('show');
+                }
+            });
+
+            var nextSubmenu = this.nextElementSibling;
+            if(nextSubmenu){
+                nextSubmenu.classList.toggle('show');
+            }
+        });
+    });
+
+    var dropdowns = document.querySelectorAll('.dropdown');
+    dropdowns.forEach(function(dropdown){
+        dropdown.addEventListener('hidden.bs.dropdown', function () {
+            this.querySelectorAll('.dropdown-menu.show').forEach(function(openSubmenu){
+                openSubmenu.classList.remove('show');
+            });
+        });
+    });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gardenology | Inspo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .gallery-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 12px;
+            transition: transform 0.3s ease;
+        }
+        .gallery-img:hover {
+            transform: scale(1.05);
+        }
+        .overlay-text {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            color: white;
+            background: rgba(0,0,0,0.4);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body style="min-height:100vh; display:flex; flex-direction:column;">
+
+    <!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg fixed-top py-3">
+    <div class="container">
+        <a class="navbar-brand fw-bold fs-2 text-success" href="index.html">GARDENOLOGY</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link main-item" href="index.html">HOME</a>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                        GARDENOLOGY 101
+                    </a>
+                    <ul class="dropdown-menu shadow-lg border-0">
+                        <li><a class="dropdown-item" href="tips.html">Gardening Tips</a></li>
+                        <li class="dropdown-submenu">
+                            <a class="dropdown-item dropdown-toggle" href="#">Tools</a>
+                            <ul class="dropdown-menu shadow-lg border-0">
+                                <li><a class="dropdown-item" href="tools.html">Tools Usage</a></li>
+                                <li><a class="dropdown-item" href="soils.html">Soils & Fertilizers</a></li>
+                                <li><a class="dropdown-item" href="seeds.html">Seeds</a></li>
+                                <li><a class="dropdown-item" href="pots.html">Pots Selection</a></li>
+                                <li><a class="dropdown-item" href="wall-gardening.html">Wall Gardening</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown-submenu">
+                            <a class="dropdown-item dropdown-toggle" href="#">Accessories</a>
+                            <ul class="dropdown-menu shadow-lg border-0">
+                                <li><a class="dropdown-item" href="miniature.html">Miniature Garden Toys</a></li>
+                                <li><a class="dropdown-item" href="accessories.html">Gardening Accessories</a></li>
+                                <li><a class="dropdown-item" href="decorative.html">Decorative Pebbles</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link main-item" href="shop.html">SHOP</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link main-item active" href="#">INSPO</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link main-item" href="books.html">BOOKS</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+    <!-- Hero Section -->
+    <main class="container" style="padding-top: 160px; flex:1;">
+        <section class="text-center mb-5">
+            <h1 class="display-4 fw-bold">Garden Inspirations</h1>
+            <p class="lead text-muted">Explore stunning balcony and garden transformations for your home space.</p>
+        </section>
+
+      <!-- Gallery Grid -->
+<div class="row g-4">
+    <!-- images -->
+    <div class="col-md-4 col-sm-6 mb-4">
+        <img src="https://media.architecturaldigest.com/photos/5dcde00380598800086215f6/16:9/w_6720,h_3780,c_limit/Osofsky_Oct19-5.jpg" 
+             class="img-fluid rounded-4 shadow-sm" 
+             alt="Garden Inspiration 1" 
+             style="height: 250px; object-fit: cover; width: 100%;">
+    </div>
+    <div class="col-md-4 col-sm-6 mb-4">
+        <img src="https://media.architecturaldigest.com/photos/6193d5c27c7565a266fa79e6/master/w_1600,c_limit/JoanaAstolfi0043.jpg" 
+             class="img-fluid rounded-4 shadow-sm" 
+             alt="Garden Inspiration 2" 
+             style="height: 250px; object-fit: cover; width: 100%;">
+    </div>
+    <div class="col-md-4 col-sm-6 mb-4">
+        <img src="https://mygardenlife.com/wp-content/uploads/2023/06/Wooden-Garden-Seating-1.jpg"
+             alt="Garden Inspiration 3" 
+             style="height: 250px; object-fit: cover; width: 100%;">
+    </div>
+
+    <div class="col-md-4 col-sm-6 mb-4">
+        <img src="https://static0.backyardbossimages.com/wordpress/wp-content/uploads/2025/03/simple-wooden-raised-garden-beds.jpg?w=1600&h=900&fit=crop" 
+             class="img-fluid rounded-4 shadow-sm" 
+             alt="Garden Inspiration 4" 
+             style="height: 250px; object-fit: cover; width: 100%;">
+    </div>
+
+    <!-- Placeholder for more images -->
+    <div class="col-md-4 col-sm-6 mb-4">
+        <img src="https://mygardenlife.com/wp-content/uploads/2023/06/Suburban-backyard-garden-1.jpg" 
+             alt="Garden Inspiration 5" 
+             style="height: 250px; object-fit: cover; width: 100%;">
+    </div>
+
+    <div class="col-md-4 col-sm-6 mb-4">
+        <img src="https://mygardenlife.com/wp-content/uploads/2023/06/Container-plantings-by-door-1.jpg" 
+             class="img-fluid rounded-4 shadow-sm" 
+             alt="Garden Inspiration 6" 
+             style="height: 250px; object-fit: cover; width: 100%;">
+    </div>
+
+    <div class="col-md-4 col-sm-6 mb-4">
+        <img src="https://hips.hearstapps.com/hmg-prod/images/small-garden-ideas-lattice-wall-1614022264.jpg" 
+             class="img-fluid rounded-4 shadow-sm" 
+             alt="Garden Inspiration 7" 
+             style="height: 250px; object-fit: cover; width: 100%;">
+    </div>
+
+    <div class="col-md-4 col-sm-6 mb-4">
+        <img src="https://mygardenlife.com/wp-content/uploads/2023/06/Designer-garden-1.jpg" 
+             class="img-fluid rounded-4 shadow-sm" 
+             alt="Garden Inspiration 8" 
+             style="height: 250px; object-fit: cover; width: 100%;">
+    </div>
+
+    <div class="col-md-4 col-sm-6 mb-4">
+        <img src="https://growingupherbal.com/wp-content/uploads/2020/04/home-garden-4.jpg" 
+             class="img-fluid rounded-4 shadow-sm" 
+             alt="Garden Inspiration 9" 
+             style="height: 250px; object-fit: cover; width: 100%;">
+    </div>
+
+    <div class="col-md-4 col-sm-6 mb-4">
+        <img src="https://i.ytimg.com/vi/X40FbOBEivM/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLBDxQs5S2-uQ828W9BBl_4xxH5SdQ" 
+
+             class="img-fluid rounded-4 shadow-sm" 
+             alt="Garden Inspiration 10" 
+             style="height: 250px; object-fit: cover; width: 100%;">
+    </div>
+    
+    <div class="col-md-4 col-sm-6 mb-4">
+        <img src="https://mygardenlife.com/wp-content/uploads/2023/06/Urban-front-yard-1.jpg" 
+             class="img-fluid rounded-4 shadow-sm" 
+             alt="Garden Inspiration 11" 
+             style="height: 250px; object-fit: cover; width: 100%;">
+    </div>
+
+    <div class="col-md-4 col-sm-6 mb-4">
+        <img src="https://mygardenlife.com/wp-content/uploads/2023/06/Small-patio-with-furniture-1.jpg" 
+             class="img-fluid rounded-4 shadow-sm" 
+             alt="Garden Inspiration 12" 
+             style="height: 250px; object-fit: cover; width: 100%;">
+    </div>
+
+    <div class="col-md-4 col-sm-6 mb-4">
+        <img src="https://mygardenlife.com/wp-content/uploads/2023/06/Pergola-in-the-garden-1.jpg" 
+             class="img-fluid rounded-4 shadow-sm" 
+             alt="Garden Inspiration 13" 
+             style="height: 250px; object-fit: cover; width: 100%;">
+    </div>
+
+    <div class="col-md-4 col-sm-6 mb-4">
+        <img src="https://mygardenlife.com/wp-content/uploads/2023/06/Assorted-potted-plants-1.jpg" 
+             class="img-fluid rounded-4 shadow-sm" 
+             alt="Garden Inspiration 14" 
+             style="height: 250px; object-fit: cover; width: 100%;">
+    </div>
+
+    <div class="col-md-4 col-sm-6 mb-4">
+        <img src="https://ecogardener.com/cdn/shop/articles/7_Types_of_Garden_For_Your_Home-min.jpg?v=1664871392" 
+             class="img-fluid rounded-4 shadow-sm" 
+             alt="Garden Inspiration 15" 
+             style="height: 250px; object-fit: cover; width: 100%;">
+    </div>
+
+    <div class="col-md-4 col-sm-6 mb-4">
+        <img src="https://media.houseandgarden.co.uk/photos/6863a880e404facced424c11/master/w_2048%2Cc_limit/05-15-25-HG-Burr317.jpg" 
+             class="img-fluid rounded-4 shadow-sm" 
+             alt="Garden Inspiration 16" 
+             style="height: 250px; object-fit: cover; width: 100%;">
+    </div>
+
+    <div class="col-md-4 col-sm-6 mb-4">
+        <img src="https://media.houseandgarden.co.uk/photos/67e42db5e4666a2a7df53508/master/w_2048%2Cc_limit/SJLWestbourneBackgarden_T2_6672-production_digital.jpg" 
+             class="img-fluid rounded-4 shadow-sm" 
+             alt="Garden Inspiration 17" 
+             style="height: 250px; object-fit: cover; width: 100%;">
+    </div>
+
+    <div class="col-md-4 col-sm-6 mb-4">
+        <img src="https://media.houseandgarden.co.uk/photos/64d2462e7863f90371b7ae86/master/w_2048%2Cc_limit/C68A6387-Enhanced-NR@0.5x.jpg" 
+             class="img-fluid rounded-4 shadow-sm" 
+             alt="Garden Inspiration 18" 
+             style="height: 250px; object-fit: cover; width: 100%;">
+    </div>
+
+    <div class="col-md-4 col-sm-6 mb-4">
+        <img src="https://media.houseandgarden.co.uk/photos/6246fc8c6811ec888611dc73/master/w_2048%2Cc_limit/StudioLaloc_LaurenLCaron_2021%25C2%25A9-03.jpg" 
+             class="img-fluid rounded-4 shadow-sm" 
+             alt="Garden Inspiration 19" 
+             style="height: 250px; object-fit: cover; width: 100%;">
+    </div>
+
+    <div class="col-md-4 col-sm-6 mb-4">
+        <img src="https://media.houseandgarden.co.uk/photos/61893ba8b028fc86ce487e61/master/w_2048%2Cc_limit/1d7a946203x.jpg" 
+             class="img-fluid rounded-4 shadow-sm" 
+             alt="Garden Inspiration 20" 
+             style="height: 250px; object-fit: cover; width: 100%;">
+    </div>
+
+    <div class="col-md-4 col-sm-6 mb-4">
+        <img src="https://media.houseandgarden.co.uk/photos/618939d9a4c7bfe01adfeed8/master/w_2048%2Cc_limit/rosenlund0002_1.jpg" 
+             class="img-fluid rounded-4 shadow-sm" 
+             alt="Garden Inspiration 21" 
+             style="height: 250px; object-fit: cover; width: 100%;">
+    </div>
+</div>
+</main>
+
+<!-- Footer -->
+<footer class="py-5 border-top bg-white text-center">
+    <h3>GARDENOLOGY</h3>
+    <p class="text-muted small">Est. 2025 | Premium Urban Growing</p>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

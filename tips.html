@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gardenology | Gardening Tips</title>
+
+    <!-- Bootstrap & Fonts -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Montserrat:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <link rel="stylesheet" href="style.css">
+
+    <!-- RESPONSIVE FIXES (ADDED ONLY) -->
+    <style>
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        iframe {
+            max-width: 100%;
+        }
+
+        main {
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+
+        @media (max-width: 992px) {
+            .navbar {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.4rem;
+            }
+
+            .lead {
+                font-size: 1rem;
+            }
+
+            main {
+                margin-top: 4rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+
+            h1,
+            .lead {
+                text-align: center;
+            }
+
+            section.container {
+                padding-left: 0.5rem;
+                padding-right: 0.5rem;
+            }
+
+            footer {
+                padding: 2rem 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg fixed-top py-3">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-2 text-success" href="index.html">GARDENOLOGY</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link main-item" href="index.html">HOME</a></li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">GARDENOLOGY 101</a>
+                        <ul class="dropdown-menu shadow border-0">
+                            <li><a class="dropdown-item" href="#">Gardening Tips</a></li>
+
+                            <li class="dropdown-submenu">
+                                <a class="dropdown-item dropdown-toggle" href="#">Tools</a>
+                                <ul class="dropdown-menu shadow border-0">
+                                    <li><a class="dropdown-item" href="tools.html">Tools Usage</a></li>
+                                    <li><a class="dropdown-item" href="soils.html">Soil & Fertilizers</a></li>
+                                    <li><a class="dropdown-item" href="seeds.html">Seeds</a></li>
+                                    <li><a class="dropdown-item" href="pots.html">Pot Selection</a></li>
+                                    <li><a class="dropdown-item" href="wall-gardening.html">Wall Gardening</a></li>
+                                </ul>
+                            </li>
+
+                            <li class="dropdown-submenu">
+                                <a class="dropdown-item dropdown-toggle" href="#">Accessories</a>
+                                <ul class="dropdown-menu shadow border-0">
+                                    <li><a class="dropdown-item" href="miniature.html">Miniature Garden Toys</a></li>
+                                    <li><a class="dropdown-item" href="accessories.html">Gardening Accessories</a></li>
+                                    <li><a class="dropdown-item" href="decorative.html">Decorative Pebbles</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item"><a class="nav-link main-item" href="shop.html">SHOP</a></li>
+                    <li class="nav-item"><a class="nav-link main-item" href="inspo.html">INSPO</a></li>
+                    <li class="nav-item"><a class="nav-link main-item" href="books.html">BOOKS</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="container py-5 mt-5">
+
+        <h1 class="display-4 mb-3">How to Start a Garden: 10 Easy Steps for Beginners</h1>
+        <p class="lead mb-4">This step-by-step guide to starting a garden will set you up for success.</p>
+
+        <img src="https://viewfromheremagazine.com/wp-content/uploads/2022/06/images3779-6298627b89c78.jpg" alt="">
+
+        <br> <br>
+        <p> Starting a garden from scratch as a beginner can seem daunting, but breaking it into simple steps makes it
+            easy and enjoyable. Whether you want to grow vegetables, flowers, or both, this guide will help you enjoy
+            fresh harvests and colorful blooms you grew yourself. Plus, three hours of moderate gardening can be as
+            effective as one hour in the gym, making it good for your health as well as your home.</p>
+
+        <!-- Step 1 -->
+        <h2 class="mt-5">1. Consider What to Plant</h2>
+        <p class="text-muted">Decide the purpose of your garden first. Do you want fresh vegetables, fragrant herbs, or
+            colorful flowers? Think about your family’s preferences and lifestyle. Choose plants that you’ll enjoy
+            eating or looking at. If space is limited, start small with just a few plants to avoid feeling overwhelmed.
+            Container gardens or raised beds are great options for beginners.</p>
+
+        <!-- Step 2 -->
+        <h2 class="mt-4">2. Pick the Best Garden Spot</h2>
+        <p class="text-muted">Sunlight is key for most plants. Observe your yard throughout the day to see which areas
+            get 6-8 hours of direct sunlight. Vegetables and flowering plants usually need full sun, while some
+            shade-loving plants like hostas, ferns, and certain herbs can thrive in partial shade. Also, choose a flat
+            area with easy access to water, as frequent watering is crucial for a healthy garden.</p>
+
+        <!-- Step 3 -->
+        <h2 class="mt-4">3. Clear the Ground</h2>
+        <p class="text-muted">Start by removing weeds, grass, and debris from your chosen spot. For a quick solution,
+            dig out the sod with a spade. If you plan ahead and want richer soil, try lasagna gardening: layer
+            newspaper, compost, and soil. This method allows organic matter to break down over time, creating
+            nutrient-rich soil. If starting in fall, let the layers decompose over winter for an even better start in
+            spring.</p>
+
+        <!-- Step 4 -->
+        <h2 class="mt-4">4. Test and Improve Your Soil</h2>
+        <p class="text-muted">Healthy soil is the foundation of a thriving garden. Test your soil using a professional
+            kit or a DIY option to check pH and nutrient levels. Add compost, humus, or other organic matter to improve
+            fertility. Earthworms are natural soil enhancers, they mix nutrients and aerate the soil. Make sure your
+            soil drains well; standing water can harm roots.</p>
+
+        <!-- Step 5 -->
+        <h2 class="mt-4">5. Prepare Your Planting Beds</h2>
+        <p class="text-muted">Loosen the soil with a hand trowel or tiller to encourage root growth. Avoid working the
+            soil when it’s too wet, as it can compact and damage soil structure. To prevent stepping on the soil, place
+            plywood boards as pathways. Mix in the amendments from Step 4 to enrich your planting beds and ensure plants
+            get the nutrients they need.</p>
+
+        <!-- Step 6 -->
+        <h2 class="mt-4">6. Pick Your Plants</h2>
+        <p class="text-muted">Choose plants that match your local climate, soil type, and sunlight conditions. Beginners
+            should focus on low-maintenance, easy-to-grow options:</p>
+        <ul class="text-muted">
+            <li>Annuals: Calendula, cosmos, geraniums, impatiens, marigolds, sunflowers, zinnias</li>
+            <li>Perennials: Black-eyed Susans, daylilies, lamb's ears, pansies, phlox, purple coneflowers, Russian sage
+            </li>
+            <li>Vegetables: Cucumbers, lettuce, peppers, tomatoes</li>
+        </ul>
+
+        <!-- Step 7 -->
+        <h2 class="mt-4">7. Start Planting</h2>
+        <p class="text-muted">You can start seeds indoors for an early head start or buy young plants to transplant
+            directly. Dig holes slightly larger than the root ball, gently loosen tangled roots, and plant at the right
+            depth. Water thoroughly after planting to help roots settle. For seeds, follow the packet instructions
+            carefully regarding spacing and depth.</p>
+
+        <!-- Step 8 -->
+        <h2 class="mt-4">8. Water at the Right Time</h2>
+        <p class="text-muted">Watering correctly is essential. Seedlings need daily watering until established. As
+            plants mature, reduce frequency but water deeply to encourage strong root growth. The early morning is the
+            best time to water—this reduces evaporation and prevents fungal issues. Check the soil 3-4 inches below the
+            surface to ensure it’s adequately moist.</p>
+
+        <!-- Step 9 -->
+        <h2 class="mt-4">9. Mulch Your New Garden</h2>
+        <p class="text-muted">Mulching helps retain moisture, suppress weeds, and regulate soil temperature. Apply a 2-3
+            inch layer around your plants, but keep it a few inches away from plant stems to avoid rot. Options include
+            shredded bark, straw, compost, or river rocks depending on your garden style.</p>
+
+        <h2 class="mt-4">10. Maintain Your Garden Regularly</h2>
+        <p class="text-muted">
+            Check your garden daily. Water plants before they wilt, remove weeds to reduce competition, and prune dead
+            or damaged foliage. Support tall or vining plants with stakes or trellises, harvest vegetables and herbs
+            promptly, and observe regularly to catch small problems early—this keeps your garden thriving and productive
+            all season.
+        </p>
+
+        <!-- FAQ Section -->
+        <section class="py-5 px-4 my-5 rounded" style="background-color: rgba(79, 119, 45, 0.1);">
+            <h2 class="mb-4">Frequently Asked Questions</h2>
+
+            <h4 class="mt-3">When is the best time to start a new garden?</h4>
+            <p class="text-muted">Spring is usually best. Some plants can also be added in autumn or mild winter
+                climates.</p>
+
+            <h4 class="mt-3">What tools do you need to start a new garden?</h4>
+            <p class="text-muted">Garden gloves, pruning shears, watering can, hand trowel, hose, garden kneeler, leaf
+                rake, shovel or spade.</p>
+
+            <h4 class="mt-3">What's the best layout for a beginner garden?</h4>
+            <p class="text-muted">Plant in rows, smaller areas (≈100 sq ft). Place taller plants in the back, shorter in
+                front, leaving walking space.</p>
+        </section>
+
+        <!-- VIDEOS -->
+        <section class="container py-5">
+            <h2 class="text-center display-4 mb-5">Gardening Tutorials for Beginners</h2>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="ratio ratio-16x9 rounded-4 overflow-hidden shadow">
+                        <iframe width="560" height="315"
+                            src="https://www.youtube.com/embed/X3SP1Fub3bw?si=ttFz-sDvrG3QdTFQ"
+                            title="YouTube video player" frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="ratio ratio-16x9 rounded-4 overflow-hidden shadow">
+                        <iframe width="560" height="315"
+                            src="https://www.youtube.com/embed/BO8yuSTc3fo?si=btdVFinbui2Er7bh"
+                            title="YouTube video player" frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="py-5 border-top bg-white text-center">
+        <h3>GARDENOLOGY</h3>
+        <p class="text-muted small">Est. 2025 | Premium Urban Growing</p>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

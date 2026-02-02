@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gardenology | Shop</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Montserrat:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+    <style>
+        /* Global Styles */
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #fdfaf5;
+            color: #333;
+            padding-top: 80px;
+        }
+
+        h1,
+        h2,
+        h3,
+        h5,
+        h6,
+        .navbar-brand {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(253, 250, 245, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #e0dcd5;
+        }
+
+        .nav-link {
+            color: #1b3022 !important;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            margin: 0 10px;
+        }
+
+        .main-item {
+            position: relative;
+        }
+
+        .main-item::after {
+            content: '';
+            width: 0;
+            height: 2px;
+            background: #198754;
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            transition: 0.3s ease;
+        }
+
+        .main-item:hover::after,
+        .main-item.active::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .shop-hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+                url('https://wallpapers.com/images/hd/gardening-pictures-7e2xy430egklauoi.jpg') center/cover no-repeat;
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+        }
+
+        .mega-title {
+            font-size: 4.5rem;
+            font-weight: 600;
+            line-height: 1.1;
+        }
+
+        .btn-luxury {
+            background-color: #064729;
+            color: white;
+            padding: 15px 45px;
+            border-radius: 50px;
+            border: none;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: 0.4s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-luxury:hover {
+            background-color: #198754;
+            transform: scale(1.05);
+            color: white;
+        }
+
+        /* Category Sidebar */
+        .category-sidebar {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            height: fit-content;
+        }
+
+        .category-sidebar h5 {
+            font-size: 1.4rem;
+            margin-bottom: 30px;
+            color: #1b3022;
+        }
+
+        .cat-item {
+            display: flex;
+            align-items: center;
+            padding: 16px 20px;
+            margin-bottom: 12px;
+            border-radius: 16px;
+            background: #f8f5f0;
+            color: #1b3022;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid #e8e3dc;
+        }
+
+        .cat-item i {
+            font-size: 1.3rem;
+            margin-right: 15px;
+            color: #198754;
+        }
+
+        .cat-item:hover,
+        .cat-item.active {
+            background: #198754;
+            color: #fff;
+            transform: translateX(8px);
+            box-shadow: 0 8px 20px rgba(25, 135, 84, 0.2);
+        }
+
+        .cat-item.active i,
+        .cat-item:hover i {
+            color: #fff;
+        }
+
+        /* Product Cards */
+        .product-card {
+            border: 1px solid #e8e3dc;
+            border-radius: 20px;
+            background: #fff;
+            overflow: hidden;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.4s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            border-bottom: 1px solid #f0ebe4;
+        }
+
+        .product-card .card-body {
+            padding: 24px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card h6 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1b3022;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .price {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #198754;
+            margin-bottom: 12px;
+        }
+
+        .short-desc {
+            font-size: 0.92rem;
+            color: #666;
+            line-height: 1.5;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .add-to-cart-btn {
+            margin-top: auto;
+            padding: 14px;
+            border-radius: 50px;
+            background: linear-gradient(135deg, #198754, #157347);
+            border: none;
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: 0.3s;
+            letter-spacing: 0.5px;
+        }
+
+        .add-to-cart-btn:hover {
+            background: linear-gradient(135deg, #157347, #0f5132);
+            transform: translateY(-2px);
+        }
+
+        #searchInput {
+            border-radius: 50px;
+            padding: 14px 24px;
+            border: 1px solid #ddd;
+            font-size: 1rem;
+        }
+
+        /* Cart Popup */
+        #cartPopup {
+            position: fixed;
+            top: 90px;
+            right: 20px;
+            width: 400px;
+            max-height: 85vh;
+            overflow-y: auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+            padding: 28px;
+            display: none;
+            z-index: 1050;
+        }
+
+        #cartItemsList .cart-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        #cartItemsList .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        #cartItemsList .cart-item img {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        #cartItemsList .details {
+            flex: 1;
+        }
+
+        #cartItemsList .quantity-controls {
+            display: flex;
+            align-items: center;
+        }
+
+        #cartItemsList .quantity-controls button {
+            width: 30px;
+            height: 30px;
+            border: 1px solid #198754;
+            background: white;
+            color: #198754;
+            border-radius: 50%;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        #cartItemsList .quantity-controls span {
+            margin: 0 12px;
+            min-width: 30px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        /* Product Modal */
+        .modal-product-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            align-items: flex-start;
+        }
+
+        .modal-product-img {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+            object-fit: contain;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            background: #f8f5f0;
+        }
+
+        .modal-product-details {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .modal-price {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #198754;
+            margin-bottom: 20px;
+        }
+
+        .modal-desc {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: #444;
+            margin-bottom: 30px;
+        }
+
+        .modal-quantity label {
+            font-weight: 600;
+            margin-right: 15px;
+            font-size: 1.1rem;
+        }
+
+        .quantity-controls {
+            display: inline-flex;
+            align-items: center;
+            border: 2px solid #198754;
+            border-radius: 50px;
+            overflow: hidden;
+        }
+
+        .quantity-controls button {
+            width: 40px;
+            height: 40px;
+            border: none;
+            background: #198754;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        .quantity-controls span {
+            padding: 0 20px;
+            font-weight: 600;
+            min-width: 60px;
+            text-align: center;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .add-to-cart-modal {
+            flex: 1;
+            padding: 16px;
+            border-radius: 50px;
+            background: linear-gradient(135deg, #198754, #157347);
+            font-size: 1.1rem;
+            min-width: 200px;
+            border: none;
+            color: white;
+        }
+
+        .buy-now-btn {
+            flex: 1;
+            padding: 16px;
+            border-radius: 50px;
+            background: #064729;
+            color: white;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            min-width: 200px;
+        }
+
+        .buy-now-btn:hover {
+            background: #198754;
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            background: #ffffff;
+            border-top: 1px solid #e0dcd5;
+            padding: 80px 0 50px;
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        footer h3 {
+            letter-spacing: 3px;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .mega-title {
+                font-size: 3.5rem;
+            }
+
+            .modal-product-row {
+                flex-direction: column;
+            }
+
+            .modal-product-img {
+                max-width: 100%;
+            }
+
+            .modal-buttons {
+                flex-direction: column;
+            }
+
+            #cartPopup {
+                width: 95%;
+                right: 2.5%;
+                left: 2.5%;
+            }
+        }
+
+
+        .whatsapp-float-img {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 30px;
+            right: 30px;
+            background-color: transparent;
+            
+            background-image: url('https://png.pngtree.com/element_our/md/20180626/md_5b321c98efaa6.jpg');
+            background-size: 100% 100%;
+            /* Fits the image*/
+            background-repeat: no-repeat;
+            border-radius: 50px;
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-float-img:hover {
+            transform: scale(1.1);
+        }
+
+        /* pulse animation */
+        .whatsapp-float-img {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* Mobile adjustment */
+        @media (max-width: 576px) {
+            .whatsapp-float-img {
+                width: 50px;
+                height: 50px;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+
+        .dropdown-submenu {
+            position: relative;
+        }
+
+        .dropdown-submenu>.dropdown-menu {
+            top: 0;
+            left: 100%;
+            margin-left: 0.1rem;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg fixed-top py-3">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-2 text-success" href="index.html">GARDENOLOGY</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link main-item" href="index.html">HOME</a></li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">GARDENOLOGY 101</a>
+                        <ul class="dropdown-menu shadow border-0">
+                            <li><a class="dropdown-item" href="tips.html">Gardening Tips</a></li>
+
+                            <li class="dropdown-submenu">
+                                <a class="dropdown-item dropdown-toggle" href="#" data-bs-toggle="dropdown"
+                                    data-bs-auto-close="outside">Tools</a>
+                                <ul class="dropdown-menu shadow border-0">
+                                    <li><a class="dropdown-item" href="tools.html">Tools Usage</a></li>
+                                    <li><a class="dropdown-item" href="soils.html">Soil & Fertilizers</a></li>
+                                    <li><a class="dropdown-item" href="seeds.html">Seeds</a></li>
+                                    <li><a class="dropdown-item" href="pots.html">Pots Selection</a></li>
+                                    <li><a class="dropdown-item" href="wall-gardening.html">Wall Gardening</a></li>
+                                </ul>
+                            </li>
+
+                            <li class="dropdown-submenu">
+                                <a class="dropdown-item dropdown-toggle" href="#" data-bs-toggle="dropdown"
+                                    data-bs-auto-close="outside">Accessories</a>
+                                <ul class="dropdown-menu shadow border-0">
+                                    <li><a class="dropdown-item" href="miniature.html">Miniature Garden Toys</a></li>
+                                    <li><a class="dropdown-item" href="accessories.html">Gardening Accessories</a></li>
+                                    <li><a class="dropdown-item" href="decorative.html">Decorative Pebbles</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item"><a class="nav-link main-item active" href="">SHOP</a></li>
+                    <li class="nav-item"><a class="nav-link main-item" href="inspo.html">INSPO</a></li>
+                    <li class="nav-item"><a class="nav-link main-item" href="books.html">BOOKS</a></li>
+
+                    <li class="nav-item ms-3 position-relative">
+                        <a class="nav-link" href="#" id="cartIcon">
+                            <i class="fa-solid fa-cart-shopping fs-4 text-success"></i>
+                            <span
+                                class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-success"
+                                id="cartCount">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- CART POPUP -->
+    <div id="cartPopup">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h5 class="m-0 fw-bold">Your Cart (<span id="cartItemCount">0</span>)</h5>
+            <button id="closeCart" class="btn btn-sm btn-outline-secondary">&times;</button>
+        </div>
+        <div id="cartItemsList"></div>
+        <hr class="my-4">
+        <div class="d-flex justify-content-between mb-4">
+            <strong class="fs-5">Total:</strong>
+            <span class="fs-5" id="cartTotal">PKR 0</span>
+        </div>
+        <button id="clearCart" class="btn btn-outline-danger w-100 mb-3">Clear Cart</button>
+        <a href="checkout.html" id="checkoutBtn" class="btn btn-success w-100 text-white text-decoration-none"
+            style="border-radius: 50px; padding: 16px; font-size: 1.1rem;">
+            Proceed to Checkout
+        </a>
+    </div>
+
+    <!-- SHOP HERO -->
+    <section class="shop-hero text-white">
+        <div class="container">
+            <h1 class="mega-title animate__animated animate__fadeInDown">Shop Gardenology</h1>
+            <p class="lead fs-3 animate__animated animate__fadeInDown animate__delay-1s">Premium tools, seeds, pots and
+                accessories for your urban oasis.</p>
+            <a href="#shop-categories" class="btn-luxury animate__animated animate__fadeInLeft animate__delay-1s">START
+                SHOPPING</a>
+        </div>
+    </section>
+
+    <!-- PRODUCT MODAL -->
+    <div class="modal fade" id="productModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title" id="modalName"></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="modal-product-row">
+                        <img id="modalImg" class="modal-product-img" alt="Product Image">
+                        <div class="modal-product-details">
+                            <div class="modal-price" id="modalPrice"></div>
+                            <p class="modal-desc" id="modalDesc"></p>
+                            <div class="modal-quantity mb-4">
+                                <label>Quantity:</label>
+                                <div class="quantity-controls">
+                                    <button type="button" id="modalDecrease">-</button>
+                                    <span id="modalQuantity">1</span>
+                                    <button type="button" id="modalIncrease">+</button>
+                                </div>
+                            </div>
+                            <div class="modal-buttons">
+                                <button class="btn add-to-cart-modal" id="modalAddToCart">Add to Cart</button>
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="container main-content mt-5" id="shop-categories">
+        <h1 class="text-center display-4 mb-5">Shop Our Collection</h1>
+
+        <div class="row">
+            <div class="col-lg-3 mb-5">
+                <div class="category-sidebar">
+                    <h5>Categories</h5>
+                    <div class="cat-item active" data-category="all"><i class="fa-solid fa-seedling"></i> All Products
+                    </div>
+                    <div class="cat-item" data-category="tools"><i class="fa-solid fa-toolbox"></i> Tools</div>
+                    <div class="cat-item" data-category="seeds"><i class="fa-solid fa-leaf"></i> Seeds</div>
+                    <div class="cat-item" data-category="accessories"><i class="fa-solid fa-gem"></i> Accessories</div>
+                    <div class="cat-item" data-category="pots"><i class="fa-solid fa-jar"></i> Pots & Planters</div>
+                </div>
+            </div>
+
+            <div class="col-lg-9">
+                <div class="mb-5">
+                    <input type="text" id="searchInput" class="form-control form-control-lg"
+                        placeholder="Search products...">
+                </div>
+
+                <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-5" id="productsContainer"></div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Floating WhatsApp Button  -->
+    <a href="https://wa.me/923001234567" class="whatsapp-float-img" target="_blank" rel="noopener noreferrer"
+        aria-label="Chat with us on WhatsApp"></a>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <h3>GARDENOLOGY</h3>
+            <p>Est. 2025 | Premium Urban Growing</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            const products = [
+
+
+                /* ================================
+                   ESSENTIAL GARDENING TOOLS
+                ================================ */
+                {
+                    id: 1,
+                    name: "Hand Trowel",
+                    price: 1499,
+                    category: "tools",
+                    img: "https://cdn.mos.cms.futurecdn.net/v2/t:0,l:209,cw:836,ch:836,q:80,w:836/AEvCX9Tcyd4P7ShMHEHpYC.jpg",
+                    short_desc: "Perfect for digging and planting.",
+                    long_desc:" This versatile hand trowel is perfect for everyday gardening tasks such as digging small holes, transplanting seedlings, and planting bulbs. Its stainless‑steel blade with a comfortable green handle provides precise control and durability for both amateur and experienced gardeners.",
+                },
+                {
+                    id: 2,
+                    name: "Garden Fork",
+                    price: 2299,
+                    category: "tools",
+                    img: "https://i.redd.it/rrkahq925roa1.jpg",
+                    short_desc: "Ideal for loosening soil.",
+                    long_desc: "The garden fork is an essential tool for aerating and loosening compacted soil, mixing in compost, and preparing beds for planting. Its forged steel tines and robust handle offer strong leverage and long‑lasting performance in various soil conditions.",
+                },
+                {
+                    id: 3,
+                    name: "Pruning Shears",
+                    price: 1999,
+                    category: "tools",
+                    img: "https://agropower.pk/cdn/shop/files/wooden-hedge-shears-kent-and-stowe-70100595.webp?v=1704112923&width=600",
+                    short_desc: "Sharp blades for clean cuts.",
+                    long_desc: "These pruning shears feature high‑quality, sharp blades that deliver clean, precise cuts for pruning branches, shaping shrubs, and harvesting herbs. The ergonomic wooden handles provide a comfortable grip and reduce hand fatigue during extended use.",
+                },
+                {
+                    id: 4,
+                    name: "Watering Can",
+                    price: 1799,
+                    category: "tools",
+                    img: "https://brookfieldgardens.com.au/cdn/shop/products/45ltr-watering-can-blue-hardware-watering-brookfield-gardens-326204.jpg?v=1756967445&width=1200",
+                    short_desc: "Gentle water flow for plants.",
+                    long_desc: "This stylish blue watering can features a durable metal construction and a brass spout that provides a soft, controlled water flow, ideal for nurturing delicate plants and seedlings in your garden or indoor pots.",
+                },
+                {
+                    id: 5,
+                    name: "Garden Rake",
+                    price: 2499,
+                    category: "tools",
+                    img: "https://www.agriframes.co.uk/cdn/shop/products/garden-rake_1080x.jpg?v=1754567540",
+                    short_desc: "Great for leveling soil.",
+                    long_desc: "This sturdy garden rake has a blue steel head with multiple tines and a comfortable wooden handle, perfect for leveling soil, spreading mulch, and preparing garden beds for planting.",
+                },
+                {
+                    id: 6,
+                    name: "Weeding Tool",
+                    price: 1299,
+                    category: "tools",
+                    img: "https://kentandstowe.com/cdn/shop/files/cs_hand_3_prong_cultivator_70100287_3.jpg?v=1713968313&width=533",
+                    short_desc: "Removes weeds easily.",
+                    long_desc: "The compact weeding tool features a strong metal fork with a ergonomic wooden handle, designed to dig out weeds from the root, making garden maintenance quick and efficient.",
+                },
+                {
+                    id: 7,
+                    name: "Garden Gloves",
+                    price: 899,
+                    category: "tools",
+                    img: "https://img.crocdn.co.uk/images/products2/pr/20/00/04/70/pr2000047010.jpg?width=940&height=940",
+                    short_desc: "Protects hands while gardening.",
+                    long_desc: "High-quality garden gloves designed to provide durable protection for your hands against thorns, dirt, and moisture while ensuring flexibility and comfort during all gardening tasks.",
+                },
+                {
+                    id: 8,
+                    name: "Soil Scoop",
+                    price: 1099,
+                    category: "tools",
+                    img: "https://cyclone.com.au/cdn/shop/files/20111426_ScoopHandPottingStainlessSteelCYC_0143_INSITU_WEB.jpg?v=1694488130",
+                    short_desc: "Easy soil transfer.",
+                    long_desc: "A sturdy soil scoop that makes transferring soil, compost, or fertilizer effortless and mess-free. Its ergonomic handle offers a comfortable grip for prolonged use in the garden.",
+                },
+
+                {
+                    id: 9,
+                    name: "Garden Hose Spray Nozzle",
+                    price: 1599,
+                    category: "tools",
+                    img: "https://cdn.mos.cms.futurecdn.net/h5bH3uFAAANmVFgN9jFsBo.jpg",
+                    short_desc: "Adjustable water pressure.",
+                    long_desc: "An adjustable garden hose spray nozzle that lets you control water pressure and spray pattern for precise watering of plants, cleaning surfaces, or washing garden tools with ease.",
+                },
+
+                /* ================================
+                    FLOWER SEEDS
+                ================================ */
+                { id: 10, name: "Sunflower Seeds", price: 499, category: "seeds", img: "https://img.freepik.com/premium-photo/flower-shop-with-sunflowers-other-flowers-selective-focus-closeup_240387-1002.jpg", short_desc: "Bright summer blooms.", long_desc: "Easy-to-grow sunflower seeds producing tall, vibrant flowers." },
+                { id: 11, name: "Rose Seeds", price: 699, category: "seeds", img: "https://blog.thompson-morgan.com/wp-content/uploads/2016/11/rose-scentedpink-TM.jpg", short_desc: "Classic fragrant roses.", long_desc: "Premium rose seeds for colorful and fragrant garden blooms." },
+                { id: 12, name: "Marigold Seeds", price: 399, category: "seeds", img: "https://www.rioroses.com/wp-content/uploads/2024/09/Rio-Marigolds-2.png", short_desc: "Hardy garden flowers.", long_desc: "Low-maintenance marigold seeds with bright orange and yellow blooms." },
+                { id: 13, name: "Petunia Seeds", price: 449, category: "seeds", img: "https://hips.hearstapps.com/hmg-prod/images/petunias-6810e85f0cf62.jpg?crop=1xw:1xh;center,top&resize=1200:*", short_desc: "Trailing flowering plants.", long_desc: "Petunia seeds ideal for pots, baskets, and garden borders." },
+                { id: 14, name: "Lavender Seeds", price: 599, category: "seeds", img: "https://hgtvhome.sndimg.com/content/dam/images/hgtv/fullset/2022/1/12/1/shutterstock_lavender-flowers-180701939.jpg.rend.hgtvcom.1280.1280.85.suffix/1642018588509.webp", short_desc: "Aromatic purple blooms.", long_desc: "Lavender seeds producing fragrant flowers and calming aroma." },
+                { id: 15, name: "Daisy Seeds", price: 349, category: "seeds", img: "https://images.pexels.com/photos/59984/daisies-white-flower-face-59984.jpeg", short_desc: "Cheerful white flowers.", long_desc: "Classic daisy seeds perfect for brightening garden spaces." },
+                { id: 16, name: "Cherry Blossom Seeds", price: 799, category: "seeds", img: "https://img.crocdn.co.uk/images/products2/pl/20/00/04/77/pl2000047766.jpg", short_desc: "Elegant pink blossoms.", long_desc: "Cherry blossom seeds producing delicate pink flowers inspired by Japanese sakura." },
+                { id: 17, name: "Tulip Seeds", price: 649, category: "seeds", img: "https://www.blumenshop.com/media/catalog/product/cache/2a71f149df63c21acaeaca054470e23d/b/u/bunte-tulpen-zoom_1.webp", short_desc: "Spring garden favorite.", long_desc: "Tulip seeds known for vibrant colors and elegant cup-shaped blooms." },
+                { id: 18, name: "Orchid Seeds", price: 899, category: "seeds", img: "https://hips.hearstapps.com/hmg-prod/images/how-to-care-for-orchids-veranda-68b71af77e15f.jpg", short_desc: "Exotic indoor blooms.", long_desc: "Rare orchid seeds producing stunning and long-lasting flowers." },
+                { id: 19, name: "Hibiscus Seeds", price: 549, category: "seeds", img: "https://images.unsplash.com/photo-1567990989224-6441e1483ac8", short_desc: "Large tropical flowers.", long_desc: "Hibiscus seeds yielding bold, colorful blooms ideal for warm climates." },
+                { id: 20, name: "Jasmine Seeds", price: 499, category: "seeds", img: "https://zarat.kp.gov.pk/assets/uploads/crops/d698829c940303b94e4be749d3dfb28d.jpg", short_desc: "Sweet-scented white flowers.", long_desc: "Jasmine seeds known for their strong fragrance and delicate blooms." },
+                { id: 21, name: "Lotus Seeds", price: 699, category: "seeds", img: "https://hips.hearstapps.com/hmg-prod/images/water-lilies-lake-france-royalty-free-image-1699382596.jpg", short_desc: "Sacred aquatic flowers.", long_desc: "Lotus seeds producing stunning blooms for water gardens and ponds." },
+
+                /* ================================
+                    VEGETABLE SEEDS
+                ================================ */
+                { id: 22, name: "Tomato Seeds", price: 899, category: "seeds", img: "https://png.pngtree.com/png-vector/20230903/ourmid/pngtree-fruit-fresh-tomato-png-image_9959799.png", short_desc: "Juicy red tomatoes.", long_desc: "High-yield tomato seeds suitable for home gardens." },
+                { id: 23, name: "Carrot Seeds", price: 299, category: "seeds", img: "https://greene.pk/wp-content/uploads/2019/04/36.jpg", short_desc: "Crunchy root vegetables.", long_desc: "Fast-growing carrot seeds with sweet, crisp texture." },
+                { id: 24, name: "Spinach Seeds", price: 349, category: "seeds", img: "https://png.pngtree.com/png-clipart/20231016/original/pngtree-fresh-spinach-vegetable-png-image_13322802.png", short_desc: "Nutritious leafy greens.", long_desc: "Iron-rich spinach seeds ideal for cool-season growing." },
+                { id: 25, name: "Cucumber Seeds", price: 399, category: "seeds", img: "https://purepng.com/public/uploads/large/purepng.com-cucumbercucumbervegetablespicklegreenfoodhealthycucumbers-481522161925n6wbx.png", short_desc: "Fresh garden cucumbers.", long_desc: "Cucumber seeds producing crisp and refreshing vegetables." },
+                { id: 26, name: "Bell Pepper Seeds", price: 549, category: "seeds", img: "https://png.pngtree.com/png-clipart/20210530/original/pngtree-sweet-pepper-red-food-png-image_6343595.jpg", short_desc: "Colorful sweet peppers.", long_desc: "Bell pepper seeds yielding red, yellow, and green peppers." },
+                { id: 27, name: "Onion Seeds", price: 279, category: "seeds", img: "https://static.vecteezy.com/system/resources/thumbnails/046/439/096/small/onion-isolated-on-a-transparent-background-png.png", short_desc: "Essential kitchen staple.", long_desc: "Reliable onion seeds for strong-flavored bulbs." },
+
+                /* ================================
+                    FRUIT SEEDS
+                ================================ */
+                { id: 28, name: "Watermelon Seeds", price: 499, category: "seeds", img: "https://png.pngtree.com/png-vector/20250408/ourmid/pngtree-watermelon-png-image_15963963.png", short_desc: "Sweet summer fruit.", long_desc: "Watermelon seeds producing large, juicy fruits." },
+                { id: 29, name: "Strawberry Seeds", price: 599, category: "seeds", img: "https://png.pngtree.com/png-clipart/20250312/original/pngtree-strawberry-png-image_20645247.png", short_desc: "Sweet red berries.", long_desc: "Strawberry seeds perfect for pots and garden beds." },
+                { id: 30, name: "Papaya Seeds", price: 449, category: "seeds", img: "https://static.vecteezy.com/system/resources/thumbnails/025/230/099/small_2x/fresh-papaya-fruit-with-slice-isolated-on-transparent-background-png.png", short_desc: "Tropical fruit plant.", long_desc: "Papaya seeds for fast-growing tropical fruit trees." },
+                { id: 31, name: "Apple Seeds", price: 399, category: "seeds", img: "https://png.pngtree.com/png-vector/20231017/ourmid/pngtree-fresh-apple-fruit-red-png-image_10203073.png", short_desc: "Classic orchard fruit.", long_desc: "Apple seeds suitable for experimental home growing." },
+                { id: 32, name: "Pomegranate Seeds", price: 549, category: "seeds", img: "https://pngimg.com/d/pomegranate_PNG83960.png", short_desc: "Antioxidant-rich fruit.", long_desc: "Pomegranate seeds for hardy fruit-bearing plants." },
+                { id: 33, name: "Melon Seeds", price: 459, category: "seeds", img: "https://pngimg.com/d/melon_PNG14359.png", short_desc: "Sweet and refreshing.", long_desc: "Melon seeds producing aromatic, juicy fruits." },
+
+                /* ================================
+                    ACCESSORIES (REPLACED)
+                ================================ */
+                { id: 34, name: "Natural River Pebbles (1kg)", price: 1299, category: "accessories", img: "https://aushenstone.com.au/wp-content/uploads/2019/08/Natural-Stones-Decor-Ideas-for-Garden.jpg", short_desc: "Polished river stones.", long_desc: "Mixed size natural river pebbles perfect for top dressing pots." },
+                { id: 35, name: "Fairy Garden Kit", price: 3499, category: "accessories", img: "https://m.media-amazon.com/images/S/aplus-media-library-service-media/3c65b767-58b1-45fa-b01d-435671c7a736.__CR0,0,3953,2445_PT0_SX970_V1___.jpg", short_desc: "Complete miniature fairy garden set.", long_desc: "Includes fairy figurenes and accessories." },
+                { id: 36, name: "Fairy Garden Houses", price: 3500, category: "accessories", img: "https://m.media-amazon.com/images/I/71IrAyU+k7L._AC_UF1000,1000_QL80_.jpg", short_desc: "Garden houses for fairies", long_desc: "magical houses for fairies to live in and give a realistic look." },
+                { id: 37, name: "Chairs with small table", price: 10000, category: "accessories", img: "https://ottena.b-cdn.net/wp-content/uploads/2020/04/70cm-teak-table-teak-stacking-garden-chair-03-2ed.jpg", short_desc: "Elegant table set for your garden", long_desc: "This table set comes with 2 wooden chairs and a crafted table." },
+                { id: 39, name: "Artificial Grass Mat", price: 2000, category: "accessories", img: "https://rukminim2.flixcart.com/image/480/480/kc54ivk0/artificial-turf/r/w/j/high-density-artificial-grass-carpet-mat-for-balcony-lawn-door-original-imaftc6mefanwvgm.jpeg?q=90", long_desc: "Artificial fibre grass mat to complete the look", short_desc: "Artificial Grass mat" },
+                { id: 40, name: "Mini Fence(6mm)", price: 2500, category: "accessories", img: "https://infinitegreenpak.com/wp-content/uploads/2024/05/aaa-8.jpg", long_desc: "Mini fence made from wood to protect your boundries ", short_desc: "Mini garden fence" },
+                { id: 41, name: "Miniature Mushrooms(pack of 4)", price: 2000, category: "accessories", img: "data:image/jpeg;base64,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", long_desc: "Polished mushrooms miniature(pack of 2 big and 2 small ) ", short_desc: "Miniature mushrooms" },
+                { id: 42, name: "Solar Fairy LED Lights", price: 2300, category: "accessories", img: " https://m.media-amazon.com/images/I/71fpVxmguSL._AC_SL1000_.jpg", short_desc: "Solar fairy LED lights", long_desc: "LED lights to enhance your garden" },
+
+                /* ================================
+                    POTS & PLANTERS
+                ================================ */
+                { id: 43, name: "Didaey 8 Pcs Metal Hanging Basket With Coconut Coir Liner", price: 2950, category: "pots", img: "https://m.media-amazon.com/images/I/81NA+z91g5L._AC_UF894,1000_QL80_.jpg", short_desc: "Give your home or office a soothing vibe", long_desc: "Give your home or office a soothing vibe, buy jade plant online..." },
+
+                { id: 44, name: "Basket With Plastic Liner For Plants", price: 1750, category: "pots", img: "https://i.etsystatic.com/59841595/r/il/3e48d7/6892041648/il_fullxfull.6892041648_b17x.jpg", short_desc: "The plant drinks only when needed", long_desc: "Simply open the lid and fill with water..." },
+
+                { id: 45, name: "Hanging Planters For Outdoor Plants Metal Hanging Planter", price: 2350, category: "pots", img: "https://img.kwcdn.com/product/fancy/5463a6eb-0b27-4931-a201-0cb3616c17a3.jpg?imageMogr2/auto-orient%7CimageView2/2/w/800/q/70/format/webp", short_desc: "Basket With Coco Coir Liner 8 Inch Round Hanging Basket", long_desc: "This bundle features high oxygen-producing plants..." },
+
+                { id: 46, name: "Set of 4 Air Purifying Indoor Plant Bundle for Home", price: 2200, category: "pots", img: "https://kyari.pk/cdn/shop/files/PlantBundles-17.png", short_desc: "A set of 4 air‑purifying indoor plants in fluted ceramic pots,", long_desc: "This premium indoor plant bundle includes four healthy air‑purifying plants arranged in a stylish set of three fluted ceramic planters. Perfect for enhancing home or office décor, these plants are known for improving indoor air quality while adding a touch of green freshness to any space." },
+
+                { id: 47, name: "Beautiful Flowers In Flowerpots", price: 2150, category: "pots", img: "https://akamai-scene7.frontgate.com/is/image/frontgate/167028_alt3?$wfih$", short_desc: "A set of 3 fluted ceramic planters showcasing beautiful flowers in stylish white and blue pots.", long_desc: "Transform your space with our elegant “Beautiful Flowers In Flowerpots” collection. This set includes three fluted ceramic planters designed to highlight vibrant flowers and green foliage. The combination of white and blue porcelain pots adds a touch of classic sophistication to any indoor or outdoor setting, making it perfect for patios, gardens, or living rooms." },
+
+                { id: 48, name: "Luxurious Set Of 3 Fluted Ceramic Planters", price: 3450, category: "pots", img: "https://www.westelm.co.uk/site/WE/Product%20Images/mavis-ceramic-indoor-outdoor-planters-d17722-202409-0037-mavis-ceramic-indoor-outdoor-planters-1-z.jpg?resizeid=61&resizeh=450&resizew=450", short_desc: "A luxurious set of 3 fluted ceramic planters for stylish indoor or outdoor decoration.", long_desc: "Elevate your décor with the “Elegant Ceramic Pot Set”. This premium set features three large, fluted ceramic pots crafted for showcasing lush plants and succulents. The minimalist beige finish blends seamlessly with modern furniture, while the sturdy design ensures durability for both indoor and outdoor use. Ideal for enhancing patios, balconies, or lounge areas with a refined aesthetic." },
+
+                { id: 49, name: "2 Pack Hanging Planters for Indoor Outdoor Plants", price: 2200, category: "pots", img: "https://m.media-amazon.com/images/I/61l0BT83TOL._AC_SX679_.jpg", short_desc: "12Inch Self Watering Hanging Pot", long_desc: "Add vertical charm to your space with the “2 Pack Hanging Planters”. Each 12‑inch self-watering hanging pot is designed for easy maintenance of indoor and outdoor plants. The white ceramic bowls come with sturdy chains and feature vibrant mixed flowers (pink, yellow, purple, and green). The self-watering system ensures your plants stay hydrated, making it a stylish and practical choice for gardens, balconies, or home interiors." },
+
+                { id: 50, name: "Plastic Flower Pot for Indoor & Outdoor", price: 2800, category: "pots", img: "https://m.media-amazon.com/images/I/61IUuTymI2L._AC_SX679_.jpg", short_desc: "Durable plastic flower pot.", long_desc: "This versatile plastic flower pot is designed for both indoor and outdoor gardening. The 10-inch, black pot with brown textured bands offers a stylish and sturdy option for displaying vibrant flowers or plants. Made from high-quality, weather-resistant plastic, it ensures durability and long-lasting performance. The pack includes one pot, making it perfect for individual planting projects or decorative arrangements." },
+
+                { id: 51, name: "Cute Ceramic Succulent Garden Pots, Planter", price: 3600, category: "pots", img: "https://m.media-amazon.com/images/I/81Y49HmhxZL._AC_SX679_.jpg", short_desc: "Perfect for succulents.", long_desc: "These cute ceramic garden pots are specially crafted for succulents and small plant displays. The set features vibrant, multicolored glazes with a glossy finish that adds a decorative touch to any space. The pots include a drainage base, promoting healthy root growth for succulents and other small plants. Perfect for indoor décor or miniature garden setups, they combine functionality with aesthetic appeal, making them a stylish addition to home or office environments." }
+
+            ];
+
+            // Load cart from localStorage
+            let cart = JSON.parse(localStorage.getItem('gardenology_cart')) || [];
+
+            let modalQuantity = 1;
+            let currentModalProductId = null;
+
+            // Save cart to localStorage
+            function saveCart() {
+                localStorage.setItem('gardenology_cart', JSON.stringify(cart));
+            }
+
+            // Render products
+            function renderProducts(filter = "all", search = "") {
+                const filtered = products.filter(p =>
+                    (filter === "all" || p.category === filter) &&
+                    p.name.toLowerCase().includes(search.toLowerCase())
+                );
+
+                const html = filtered.length === 0
+                    ? `<div class="col-12 text-center py-5"><p class="text-muted fs-4">No products found.</p></div>`
+                    : filtered.map(p => `
+                    <div class="col">
+                        <div class="product-card" data-id="${p.id}">
+                            <img src="${p.img}" alt="${p.name}">
+                            <div class="card-body">
+                                <h6>${p.name}</h6>
+                                <div class="price">PKR ${p.price}</div>
+                                <p class="short-desc">${p.short_desc}</p>
+                                <button class="btn add-to-cart-btn w-100 add-to-cart" data-id="${p.id}">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+
+                $("#productsContainer").html(html);
+            }
+
+            // Update cart UI (popup + badge)
+            function updateCart() {
+                const itemCount = cart.length;
+                $("#cartCount").text(itemCount);
+                $("#cartItemCount").text(itemCount);
+
+                if (itemCount === 0) {
+                    $("#cartItemsList").html('<p class="text-muted text-center">Your cart is empty</p>');
+                    $("#cartTotal").text("PKR 0");
+                    $("#checkoutBtn").addClass("disabled").css("pointer-events", "none");
+                    return;
+                }
+
+                $("#checkoutBtn").removeClass("disabled").css("pointer-events", "auto");
+
+                const counts = cart.reduce((acc, id) => {
+                    acc[id] = (acc[id] || 0) + 1;
+                    return acc;
+                }, {});
+
+                let itemsHtml = '';
+                let total = 0;
+
+                for (const id in counts) {
+                    const p = products.find(prod => prod.id == id);
+                    if (p) {
+                        const qty = counts[id];
+                        total += p.price * qty;
+                        itemsHtml += `
+                        <div class="cart-item">
+                            <img src="${p.img}" alt="${p.name}">
+                            <div class="details">
+                                <div class="fw-bold">${p.name}</div>
+                                <div class="text-muted">PKR ${p.price} each</div>
+                            </div>
+                            <div class="quantity-controls">
+                                <button class="decrease-qty" data-id="${id}">-</button>
+                                <span>${qty}</span>
+                                <button class="increase-qty" data-id="${id}">+</button>
+                            </div>
+                            <button class="btn btn-sm btn-outline-danger ms-3 remove-item" data-id="${id}">&times;</button>
+                        </div>`;
+                    }
+                }
+
+                $("#cartItemsList").html(itemsHtml);
+                $("#cartTotal").text(`PKR ${total}`);
+            }
+
+            // Initial render
+            renderProducts();
+            updateCart();
+
+            // Category & Search
+            $(".cat-item").on("click", function () {
+                $(".cat-item").removeClass("active");
+                $(this).addClass("active");
+                renderProducts($(this).data("category"), $("#searchInput").val());
+            });
+
+            $("#searchInput").on("input", function () {
+                renderProducts($(".cat-item.active").data("category"), $(this).val());
+            });
+
+            // Add to cart (from card)
+            $(document).on("click", ".add-to-cart", function (e) {
+                e.stopPropagation();
+                const id = $(this).data("id");
+                cart.push(id);
+                saveCart();
+                updateCart();
+            });
+
+            // Quantity controls in popup
+            $(document).on("click", ".increase-qty", function () {
+                const id = $(this).data("id");
+                cart.push(id);
+                saveCart();
+                updateCart();
+            });
+
+            $(document).on("click", ".decrease-qty", function () {
+                const id = $(this).data("id");
+                const index = cart.indexOf(id);
+                if (index !== -1) {
+                    cart.splice(index, 1);
+                    saveCart();
+                    updateCart();
+                }
+            });
+
+            $(document).on("click", ".remove-item", function () {
+                const id = $(this).data("id");
+                cart = cart.filter(item => item !== id);
+                saveCart();
+                updateCart();
+            });
+
+            $("#clearCart").on("click", function () {
+                cart = [];
+                saveCart();
+                updateCart();
+            });
+
+            // Modal product click
+            $(document).on("click", ".product-card", function (e) {
+                if ($(e.target).closest(".add-to-cart").length) return;
+                const id = $(this).data("id");
+                const p = products.find(prod => prod.id == id);
+                if (p) {
+                    $("#modalName").text(p.name);
+                    $("#modalImg").attr("src", p.img);
+                    $("#modalPrice").text(`PKR ${p.price}`);
+                    $("#modalDesc").text(p.long_desc || p.short_desc);
+                    modalQuantity = 1;
+                    $("#modalQuantity").text(modalQuantity);
+                    currentModalProductId = id;
+                    new bootstrap.Modal(document.getElementById("productModal")).show();
+                }
+            });
+
+            // Modal quantity
+            $("#modalIncrease").on("click", () => {
+                modalQuantity++;
+                $("#modalQuantity").text(modalQuantity);
+            });
+
+            $("#modalDecrease").on("click", () => {
+                if (modalQuantity > 1) {
+                    modalQuantity--;
+                    $("#modalQuantity").text(modalQuantity);
+                }
+            });
+
+            // Add from modal
+            $("#modalAddToCart").on("click", () => {
+                for (let i = 0; i < modalQuantity; i++) {
+                    cart.push(currentModalProductId);
+                }
+                saveCart();
+                updateCart();
+                bootstrap.Modal.getInstance(document.getElementById("productModal")).hide();
+            });
+
+            // Cart popup toggle
+            $("#cartIcon").on("click", function (e) {
+                e.preventDefault();
+                $("#cartPopup").fadeToggle(200);
+            });
+
+            $("#closeCart").on("click", () => $("#cartPopup").fadeOut(200));
+
+            $(document).on("click", function (e) {
+                if (!$(e.target).closest("#cartPopup, #cartIcon, #productModal").length) {
+                    $("#cartPopup").fadeOut(200);
+                }
+            });
+        });
+    </script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            document.querySelectorAll(".dropdown-submenu").forEach(function (submenu) {
+                submenu.addEventListener("mouseenter", function () {
+                    const dropdown = submenu.querySelector(".dropdown-menu");
+                    if (dropdown) dropdown.style.display = "block";
+                });
+
+                submenu.addEventListener("mouseleave", function () {
+                    const dropdown = submenu.querySelector(".dropdown-menu");
+                    if (dropdown) dropdown.style.display = "none";
+                });
+            });
+        });
+    </script>
+
+
+</body>
+
+</html>

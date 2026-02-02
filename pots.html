@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pots Selection | Gardenology</title>
+    <meta name="description" content="Learn how to choose the right pots for gardening.">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Montserrat', Arial, sans-serif;
+            background: #f5f7f6;
+        }
+
+        /* space below fixed navbar */
+        .blog-container {
+            max-width: 1100px;
+            margin: 120px auto 20px;
+            padding: 20px;
+        }
+
+        .page-title {
+            text-align: center;
+            color: #2e7d32;
+            margin-bottom: 20px;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* CARD */
+        .pot-card {
+            background: #fff;
+            margin-bottom: 30px;
+            border-radius: 14px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+            overflow: hidden;
+        }
+
+        /* FLEX */
+        .pot-row {
+            display: flex;
+            gap: 25px;
+            padding: 20px;
+            align-items: center;
+        }
+
+        /* IMAGE — FULL VISIBLE */
+        .pot-row img {
+            width: 60%;
+            max-height: 400px;
+            object-fit: contain;
+            background: #f0f0f0;
+            border-radius: 10px;
+        }
+
+        /* TEXT */
+        .pot-content {
+            width: 60%;
+        }
+
+        .pot-content h3 {
+            color: #2e7d32;
+            margin-bottom: 10px;
+        }
+
+        .pot-content p {
+            font-size: 15px;
+            line-height: 1.7;
+            color: #444;
+        }
+
+        .nav-link {
+            color: #1b3022 !important;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            margin: 0 10px;
+        }
+
+        /* MOBILE */
+        @media(max-width:768px) {
+            .pot-row {
+                flex-direction: column;
+                text-align: center;
+            }
+            .pot-row img {
+                width: 100%;
+                max-height: 220px;
+            }
+            .pot-content {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg fixed-top py-3">
+    <div class="container">
+        <a class="navbar-brand fw-bold fs-2 text-success" href="index.html">GARDENOLOGY</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link main-item active" href="index.html">HOME</a>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                        GARDENOLOGY 101
+                    </a>
+                    <ul class="dropdown-menu shadow-lg border-0">
+                        <li><a class="dropdown-item" href="tips.html">Gardening Tips</a></li>
+                        <li class="dropdown-submenu">
+                            <a class="dropdown-item dropdown-toggle" href="#">Tools</a>
+                            <ul class="dropdown-menu shadow-lg border-0">
+                                <li><a class="dropdown-item" href="tools.html">Tools Usage</a></li>
+                                <li><a class="dropdown-item" href="soils.html">Soils & Fertilizers</a></li>
+                                <li><a class="dropdown-item" href="seeds.html">Seeds</a></li>
+                                <li><a class="dropdown-item" href="pots.html">Pots Selection</a></li>
+                                <li><a class="dropdown-item" href="wall-gardening.html">Wall Gardening</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown-submenu">
+                            <a class="dropdown-item dropdown-toggle" href="#">Accessories</a>
+                            <ul class="dropdown-menu shadow-lg border-0">
+                                <li><a class="dropdown-item" href="miniature.html">Miniature Garden Toys</a></li>
+                                <li><a class="dropdown-item" href="accessories.html">Gardening Accessories</a></li>
+                                <li><a class="dropdown-item" href="decorative.html">Decorative Pebbles</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link main-item" href="shop.html">SHOP</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link main-item" href="inspo.html">INSPO</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link main-item" href="books.html">BOOKS</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="blog-container">
+    <h1 class="page-title">Pots Selection</h1>
+
+    <section id="pots-tagline" style="padding: 10px 10px; text-align: center; background-color: #f4f4f4; margin-bottom: 30px;">
+        <h2 style="font-size: 2em; color: #4a7c59; margin-bottom: 12px;">Find the Perfect Pot</h2>
+    </section>
+
+    <div class="pot-card">
+        <div class="pot-row">
+            <img src="https://t4.ftcdn.net/jpg/18/43/02/85/360_F_1843028588_vZS41uXmrfoRWgKgFfYxzUvnCJ2VnjUX.jpg" alt="Clay Pots">
+            <div class="pot-content">
+                <h3>Clay Pots</h3>
+                <p> 
+                    Clay pots (often called terracotta pots) are plant containers made from natural clay that’s been shaped and fired in a kiln. Unlike ceramic pots, clay pots are usually unglazed and porous — meaning air and water can pass through their walls.
+                </p><br>
+                <h4>WHY CHOOSE CLAY POTS?</h4>
+                <ul>
+                    <li>Keeps soil cool – Clay naturally regulates temperature, protecting plants in hot weather.</li>
+                    <li>Better air circulation – Clay pots are porous, allowing roots to breathe and stay healthy.</li>
+                    <li>Prevents overwatering – Excess water evaporates through the clay, reducing the risk of root rot.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="pot-card">
+        <div class="pot-row">
+            <img src="pots.png" alt="Plastic Pots">
+            <div class="pot-content">
+                <h3>Plastic Pots</h3>
+                <p>
+                    Plastic pots are one of the most commonly used gardening containers because they’re practical, lightweight, and budget‑friendly — especially great for beginners and everyday plant care. 
+                    Plastic pots are gardening pots made from durable plastic materials. They come in many colors, shapes, and sizes — from small seedling pots to large planters — and are used around the world for both indoor and outdoor plants
+                </p><br><br>
+                <h4>WHY CHOOSE PLASTIC POTS?</h4>
+                <ul>
+                    <li>Lightweight and easy to move<br>Plastic pots are very light, making them easy to carry, shift, or hang.</li>
+                    <li>Affordable and easily available<br>They are cheaper than clay or ceramic pots and are widely available in many sizes and colors.</li>
+                    <li>Variety of designs<br>They come in many shapes, colors, and styles to match indoor and outdoor décor.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="pot-card">
+        <div class="pot-row">
+            <img src="flowers-7980350_1920.jpg" alt="Ceramic Pots">
+            <div class="pot-content">
+                <h3>Ceramic Pots</h3>
+                <p>Ceramic pots are plant containers made from clay that’s shaped and fired at high temperatures. Unlike plain clay (terracotta), ceramic pots are often glazed, giving them a smooth, colorful, water‑resistant surface. This makes them both decorative and functional for plant growing. </p><br><br>
+                <h4>WHY CHOOSE CERAMIC POTS?</h4>
+                <ul>
+                    <li>Attractive and stylish<br>Ceramic pots have a smooth finish and elegant designs that enhance home and garden décor.</li>
+                    <li>Good insulation for roots<br>They help maintain a stable soil temperature, protecting plant roots from extreme heat or cold.</li>
+                    <li>Moisture control<br>Glazed ceramic pots reduce water loss and help keep soil moist for longer periods.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="pot-card">
+        <div class="pot-row">
+            <img src="https://media.istockphoto.com/id/1402691559/photo/potted-flowers-on-the-porch-in-the-backyard-of-a-country-house.jpg?s=612x612&w=0&k=20&c=gI3C3Fw6L2CZQYVK3cwFYx-htwKp_nwhFFalX-3zqoQ=" alt="Wood Pots">
+            <div class="pot-content">
+                <h3>Wood Pots</h3>
+                <p>
+                    Wooden pots for plants are a beautiful, natural, and eco‑friendly option for gardening. They not only add rustic charm to your space but also provide functional benefits for plant health and growth. <br>
+                    Natural aesthetics:<br>
+                    Wooden pots bring a warm, organic look that pairs beautifully with both indoor greenery and outdoor gardens. They create a calming, natural vibe that enhances any space.
+                </p><br>
+                <h4>WHY CHOOSE WOODEN POTS?</h4>
+                <ul>
+                    <li>Natural and aesthetic look<br>Wooden pots give a warm, rustic appearance that blends beautifully with gardens and outdoor spaces</li>
+                    <li>Wood helps protect roots by keeping soil cooler in summer and warmer in winter</li>
+                    <li>Wooden pots are durable and can support larger plants and shrubs.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER  -->
+<footer class="py-5 border-top bg-white text-center">
+    <h3>GARDENOLOGY</h3>
+    <p class="text-muted small">Est. 2025 | Premium Urban Growing</p>
+    
+    <p class="mt-4">
+        <a href="https://wa.me/923001234567" target="_blank" rel="noopener noreferrer" class="text-success mx-3" aria-label="Contact us on WhatsApp">
+            <i class="fab fa-whatsapp fa-2x"></i>
+        </a>
+        
+    </p>
+    
+    <p class="text-muted small mt-3">Contact us for inquiries.</p>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Custom JS for nested dropdowns -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    var dropdownSubmenus = document.querySelectorAll('.dropdown-submenu .dropdown-toggle');
+
+    dropdownSubmenus.forEach(function (submenu) {
+        submenu.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+
+            var parentMenu = this.closest('.dropdown-menu');
+            parentMenu.querySelectorAll('.dropdown-menu.show').forEach(function (openSubmenu) {
+                if(openSubmenu !== submenu.nextElementSibling){
+                    openSubmenu.classList.remove('show');
+                }
+            });
+
+            var nextSubmenu = this.nextElementSibling;
+            if(nextSubmenu){
+                nextSubmenu.classList.toggle('show');
+            }
+        });
+    });
+
+    var dropdowns = document.querySelectorAll('.dropdown');
+    dropdowns.forEach(function(dropdown){
+        dropdown.addEventListener('hidden.bs.dropdown', function () {
+            this.querySelectorAll('.dropdown-menu.show').forEach(function(openSubmenu){
+                openSubmenu.classList.remove('show');
+            });
+        });
+    });
+});
+</script>
+
+</body>
+</html>
